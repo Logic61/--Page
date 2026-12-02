@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-01T08:59:32.545Z",
+  "updated": "2026-12-02T15:39:35.605Z",
   "all": {
-    "visitors": 970,
-    "views": 970,
+    "visitors": 1014,
+    "views": 1014,
     "countries": [
       {
         "code": "CN",
-        "visitors": 843,
-        "views": 843
+        "visitors": 861,
+        "views": 861
       },
       {
         "code": "HK",
@@ -18,6 +18,11 @@
         "code": "AU",
         "visitors": 27,
         "views": 27
+      },
+      {
+        "code": "CA",
+        "visitors": 26,
+        "views": 26
       },
       {
         "code": "US",
@@ -54,12 +59,12 @@
       {
         "country": "CN",
         "name": "Zhejiang",
-        "views": 128
+        "views": 132
       },
       {
         "country": "CN",
         "name": "Guangdong",
-        "views": 54
+        "views": 55
       },
       {
         "country": "CN",
@@ -79,7 +84,7 @@
       {
         "country": "CN",
         "name": "Jiangsu",
-        "views": 20
+        "views": 21
       },
       {
         "country": "CN",
@@ -128,6 +133,16 @@
       },
       {
         "country": "CN",
+        "name": "Hubei",
+        "views": 1
+      },
+      {
+        "country": "CN",
+        "name": "Liaoning",
+        "views": 1
+      },
+      {
+        "country": "CN",
         "name": "Sichuan",
         "views": 1
       },
@@ -139,13 +154,18 @@
     ]
   },
   "d30": {
-    "visitors": 340,
-    "views": 340,
+    "visitors": 374,
+    "views": 374,
     "countries": [
       {
         "code": "CN",
-        "visitors": 326,
-        "views": 326
+        "visitors": 334,
+        "views": 334
+      },
+      {
+        "code": "CA",
+        "visitors": 26,
+        "views": 26
       },
       {
         "code": "HK",
@@ -162,12 +182,12 @@
       {
         "country": "CN",
         "name": "Zhejiang",
-        "views": 27
+        "views": 30
       },
       {
         "country": "CN",
         "name": "Jiangsu",
-        "views": 14
+        "views": 15
       },
       {
         "country": "CN",
@@ -192,7 +212,7 @@
       {
         "country": "CN",
         "name": "Guangdong",
-        "views": 4
+        "views": 5
       },
       {
         "country": "CN",
@@ -206,7 +226,12 @@
       },
       {
         "country": "CN",
-        "name": "Sichuan",
+        "name": "Hubei",
+        "views": 1
+      },
+      {
+        "country": "CN",
+        "name": "Liaoning",
         "views": 1
       }
     ]
