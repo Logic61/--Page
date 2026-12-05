@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-03T20:12:12.250Z",
+  "updated": "2026-12-05T01:53:14.535Z",
   "all": {
-    "visitors": 1019,
-    "views": 1019,
+    "visitors": 1049,
+    "views": 1049,
     "countries": [
       {
         "code": "CN",
-        "visitors": 866,
-        "views": 866
+        "visitors": 886,
+        "views": 886
       },
       {
         "code": "HK",
-        "visitors": 53,
-        "views": 53
+        "visitors": 63,
+        "views": 63
       },
       {
         "code": "AU",
@@ -69,7 +69,7 @@
       {
         "country": "CN",
         "name": "Shanghai",
-        "views": 28
+        "views": 36
       },
       {
         "country": "CN",
@@ -154,13 +154,13 @@
     ]
   },
   "d30": {
-    "visitors": 370,
-    "views": 370,
+    "visitors": 349,
+    "views": 349,
     "countries": [
       {
         "code": "CN",
-        "visitors": 330,
-        "views": 330
+        "visitors": 303,
+        "views": 303
       },
       {
         "code": "CA",
@@ -169,8 +169,8 @@
       },
       {
         "code": "HK",
-        "visitors": 9,
-        "views": 9
+        "visitors": 15,
+        "views": 15
       },
       {
         "code": "US",
@@ -182,7 +182,12 @@
       {
         "country": "CN",
         "name": "Zhejiang",
-        "views": 30
+        "views": 26
+      },
+      {
+        "country": "CN",
+        "name": "Shanghai",
+        "views": 18
       },
       {
         "country": "CN",
@@ -191,18 +196,8 @@
       },
       {
         "country": "CN",
-        "name": "Shanghai",
-        "views": 12
-      },
-      {
-        "country": "CN",
         "name": "Hebei",
         "views": 11
-      },
-      {
-        "country": "CN",
-        "name": "Guangxi",
-        "views": 6
       },
       {
         "country": "CN",
@@ -212,6 +207,11 @@
       {
         "country": "CN",
         "name": "Guangdong",
+        "views": 5
+      },
+      {
+        "country": "CN",
+        "name": "Guangxi",
         "views": 5
       },
       {
