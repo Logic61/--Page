@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T01:53:14.535Z",
+  "updated": "2026-12-06T00:59:47.370Z",
   "all": {
     "visitors": 1049,
     "views": 1049,
@@ -154,13 +154,13 @@
     ]
   },
   "d30": {
-    "visitors": 349,
-    "views": 349,
+    "visitors": 332,
+    "views": 332,
     "countries": [
       {
         "code": "CN",
-        "visitors": 303,
-        "views": 303
+        "visitors": 291,
+        "views": 291
       },
       {
         "code": "CA",
@@ -171,18 +171,13 @@
         "code": "HK",
         "visitors": 15,
         "views": 15
-      },
-      {
-        "code": "US",
-        "visitors": 5,
-        "views": 5
       }
     ],
     "regions": [
       {
         "country": "CN",
         "name": "Zhejiang",
-        "views": 26
+        "views": 25
       },
       {
         "country": "CN",
@@ -191,13 +186,13 @@
       },
       {
         "country": "CN",
-        "name": "Jiangsu",
-        "views": 15
+        "name": "Hebei",
+        "views": 11
       },
       {
         "country": "CN",
-        "name": "Hebei",
-        "views": 11
+        "name": "Jiangsu",
+        "views": 8
       },
       {
         "country": "CN",
