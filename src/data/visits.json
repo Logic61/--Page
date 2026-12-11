@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-10T08:19:37.590Z",
+  "updated": "2026-12-11T09:46:19.876Z",
   "all": {
-    "visitors": 1050,
-    "views": 1050,
+    "visitors": 1085,
+    "views": 1085,
     "countries": [
       {
         "code": "CN",
-        "visitors": 887,
-        "views": 887
+        "visitors": 922,
+        "views": 922
       },
       {
         "code": "HK",
@@ -69,7 +69,7 @@
       {
         "country": "CN",
         "name": "Shanghai",
-        "views": 36
+        "views": 44
       },
       {
         "country": "CN",
@@ -104,12 +104,17 @@
       {
         "country": "CN",
         "name": "Hainan",
-        "views": 5
+        "views": 8
       },
       {
         "country": "CN",
         "name": "Shaanxi",
         "views": 5
+      },
+      {
+        "country": "CN",
+        "name": "Sichuan",
+        "views": 3
       },
       {
         "country": "CN",
@@ -143,24 +148,19 @@
       },
       {
         "country": "CN",
-        "name": "Sichuan",
-        "views": 1
-      },
-      {
-        "country": "CN",
         "name": "Tianjin",
         "views": 1
       }
     ]
   },
   "d30": {
-    "visitors": 286,
-    "views": 286,
+    "visitors": 315,
+    "views": 315,
     "countries": [
       {
         "code": "CN",
-        "visitors": 245,
-        "views": 245
+        "visitors": 274,
+        "views": 274
       },
       {
         "code": "CA",
@@ -177,7 +177,7 @@
       {
         "country": "CN",
         "name": "Shanghai",
-        "views": 18
+        "views": 26
       },
       {
         "country": "CN",
@@ -187,7 +187,7 @@
       {
         "country": "CN",
         "name": "Hebei",
-        "views": 11
+        "views": 6
       },
       {
         "country": "CN",
@@ -206,12 +206,22 @@
       },
       {
         "country": "CN",
+        "name": "Hainan",
+        "views": 3
+      },
+      {
+        "country": "CN",
         "name": "Jiangsu",
         "views": 2
       },
       {
         "country": "CN",
         "name": "Shaanxi",
+        "views": 2
+      },
+      {
+        "country": "CN",
+        "name": "Sichuan",
         "views": 2
       },
       {
