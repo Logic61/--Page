@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-14T08:37:33.629Z",
+  "updated": "2026-12-15T14:42:04.709Z",
   "all": {
-    "visitors": 1127,
-    "views": 1127,
+    "visitors": 1131,
+    "views": 1131,
     "countries": [
       {
         "code": "CN",
-        "visitors": 964,
-        "views": 964
+        "visitors": 968,
+        "views": 968
       },
       {
         "code": "HK",
@@ -64,7 +64,7 @@
       {
         "country": "CN",
         "name": "Guangdong",
-        "views": 55
+        "views": 58
       },
       {
         "country": "CN",
@@ -154,13 +154,13 @@
     ]
   },
   "d30": {
-    "visitors": 333,
-    "views": 333,
+    "visitors": 324,
+    "views": 324,
     "countries": [
       {
         "code": "CN",
-        "visitors": 292,
-        "views": 292
+        "visitors": 283,
+        "views": 283
       },
       {
         "code": "CA",
@@ -186,28 +186,18 @@
       },
       {
         "country": "CN",
-        "name": "Hebei",
-        "views": 7
-      },
-      {
-        "country": "CN",
-        "name": "Beijing",
-        "views": 5
-      },
-      {
-        "country": "CN",
         "name": "Guangdong",
-        "views": 5
-      },
-      {
-        "country": "CN",
-        "name": "Guangxi",
-        "views": 5
+        "views": 8
       },
       {
         "country": "CN",
         "name": "Hainan",
         "views": 5
+      },
+      {
+        "country": "CN",
+        "name": "Hebei",
+        "views": 4
       },
       {
         "country": "CN",
