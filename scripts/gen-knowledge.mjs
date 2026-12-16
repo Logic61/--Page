@@ -204,7 +204,7 @@ const PAGES = [
   {
     id: 'famen-tixi',
     title: '《古往今来的体系》',
-    snippet: '修炼分炼神、炼形、培养道心三大方面；法门有存思、存神、精思、导引、服食、咒音、内丹、采炁等；依得炁来源又分内求与外求，依力量归属再分自力与它力。',
+    snippet: '修炼分炼神、炼形、培养道心三大方面；法门有存思、存神、精思、导引、服食、祝音、内丹、采炁等；依得炁来源又分内求与外求，依力量归属再分自力与它力。',
     category: '法门',
     url: '/famen/tixi',
   },
@@ -309,7 +309,7 @@ const PAGES = [
   {
     id: 'xianwen-refining-the-form-2',
     title: '《练形2》',
-    snippet: '收敛、金玉、罡煞、太阴、咒音、存思、导引——炼形诸名相与先后天之别。',
+    snippet: '收敛、金玉、罡煞、太阴、祝音、存思、导引——炼形诸名相与先后天之别。',
     category: '闲文',
     url: '/xianwen/refining-the-form-2',
   },

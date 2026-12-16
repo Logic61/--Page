@@ -14,7 +14,7 @@ export interface KbItemEn {
 
 export const knowledgeEn = {
   notice:
-    'The origin of this lineage\u2019s ancient Zhu methods. The Ancient Wu-Zhu Lineage: an ancient wu-zhu lineage — the Zhu gate passes down the Way of Zhu methods, a distinct, hidden and complete system within wu-zhu cultivation, apart from visualization and the medicines of deathlessness. Zhu is incantation: this lineage centers on chanting — opening the orifices and channels, tempering spirit and form, making the body healthy and longevous, then seeking the union of heaven and humankind, the highest realm of incantation where all things are one chant. This lineage has been hidden since ancient times, hard for the outer world to know.',
+    'The origin of this lineage\u2019s ancient Zhu methods. Taiyi Zhi Yin: an ancient wu-zhu lineage — the Zhu gate passes down the Way of Zhu methods, a distinct, hidden and complete system within wu-zhu cultivation, apart from visualization and the medicines of deathlessness. Zhu is sound: this lineage centers on chanting — opening the orifices and channels, tempering spirit and form, making the body healthy and longevous, then seeking the union of heaven and humankind, the highest realm of Zhu where all things are one sound. This lineage has been hidden since ancient times, hard for the outer world to know.',
   preface: [
     'Wu \u00b7 Hong:',
     'I write these articles 【in a basically oral manner, not quite the formal wording of proper essays】 — especially those on basic understanding and basic cultivation — only to help those who sincerely seek the Way and want to learn of such matters yet have no door. Of course I know much of this content will clash with ordinary people\u2019s understanding, or be disbelieved; that I can understand — after all, even these basics are out of reach for most people, or take a lifetime of detours to glimpse one or two, and by then the years are gone, hard to recover.',
@@ -1481,7 +1481,7 @@ export const knowledgeEn = {
         'The great Dao has no partiality; everyone may seek it. Cultivation is not the sole possession of my house, nor of any religion.',
         'Moreover — before religions were founded, was there no cultivation?',
         'Since ancient times, hidden methods and gates have come and gone ceaselessly; it is only that outsiders have no chance to see them…',
-        'Second, you may go look at the evolution of the Ancient Wu-Zhu Lineage.',
+        'Second, you may go look at the evolution of the Ancient Zhumen.',
       ],
     },
     {

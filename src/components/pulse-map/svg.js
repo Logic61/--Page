@@ -22,7 +22,7 @@ export function createMapSvg(canvas) {
       width: VIEW_W,
       height: VIEW_H,
       role: 'img',
-      'aria-label': '古巫祝脉传承之树',
+      'aria-label': '太易之音传承之树',
     },
     canvas
   );

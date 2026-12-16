@@ -9,9 +9,9 @@ export const pulseTree = {
   children: [
     {
       id: 'zhoufa',
-      name: '咒法',
+      name: '祝法',
       type: 'major',
-      glyph: '咒',
+      glyph: '祝',
       route: '/zhoufa',
       children: [
         { id: 'zhudao', name: '祝祷', type: 'normal' },

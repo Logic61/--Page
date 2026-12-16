@@ -17,7 +17,7 @@ interface Props {
 const {
   title,
   description,
-  keywords = '古巫祝脉, 上古祝门, 祝门, 祝法, 咒法, 祝由, 巫祝, 修炼常识, 秘闻, 法门',
+  keywords = '太易之音, 上古祝门, 祝门, 祝法, 祝由, 巫祝, 修炼常识, 秘闻, 法门',
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -36,9 +36,9 @@ const ogImage = `${siteURL}${base}/分支图-final-gold.png`;
 const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION ?? '';
 const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION ?? '';
 
-const SITE_NAME = '古巫祝脉';
+const SITE_NAME = '太易之音';
 const SITE_ALT_NAME = '上古祝门';
-const SITE_DESC = '古巫祝脉，上古祝门。祝，咒也。以诵咒通窍开脉，锻炼神形，追求天人合一，万物一咒。';
+const SITE_DESC = '太易之音，上古祝门。祝，音也。以诵祝通窍开脉，锻炼神形，追求天人合一，万物一祝。';
 
 // 结构化数据：把「古巫祝脉 / 上古祝门」作为一个明确的站点实体报给搜索引擎，
 // 品牌词检索时更容易命中，也更可能被识别为站点名而非拆散的词

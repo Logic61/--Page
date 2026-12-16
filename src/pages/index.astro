@@ -39,9 +39,9 @@ const branches = [
     <link rel="preload" as="image" href={`${base}/分支图-final-gold.png`} fetchpriority="high" />
     {/* 首页是独立文档（不走 Base 布局），SEO head 由 SeoHead 组件统一提供 */}
     <SeoHead
-      title="古巫祝脉 · 法脉总览 · 上古祝门"
-      description="古巫祝脉，上古祝门法脉总览。一树四枝：法门、修炼常识、秘闻、闲文。祝，咒也——以诵咒通窍开脉，锻炼神形，追求天人合一，万物一咒。"
-      keywords="古巫祝脉, 上古祝门, 祝门, 祝法, 咒法, 祝由, 巫祝, 法门, 修炼常识, 秘闻, 闲文"
+      title="太易之音 · 法脉总览 · 上古祝门"
+      description="太易之音，上古祝门法脉总览。一树四枝：法门、修炼常识、秘闻、闲文。祝，音也——以诵祝通窍开脉，锻炼神形，追求天人合一，万物一祝。"
+      keywords="太易之音, 上古祝门, 祝门, 祝法, 祝由, 巫祝, 法门, 修炼常识, 秘闻, 闲文"
     />
     <script is:inline>
       (function () {
@@ -64,7 +64,7 @@ const branches = [
     <main>
       {/* 品牌曾以可见 h1 压在自绘头栏里，换成 GoldNav 后品牌由顶栏印·名校徽承担，
           主标题语义仍保留（隐藏），读屏与搜索引擎不失 h1 */}
-      <h1 class="sr-only"><span class="zl-zh">古巫祝脉 · 上古祝门</span><span class="zl-en">Wu-Zhu Lineage · Ancient Zhumen</span></h1>
+      <h1 class="sr-only"><span class="zl-zh">太易之音 · 上古祝门</span><span class="zl-en">Taiyi Zhi Yin · Ancient Zhumen</span></h1>
       <!-- 舞台：主体图在底层，法阵压在其上，圆环盖过图面左右展开 -->
       <div class="stage">
         <!-- 法阵 → 树融合层：金线由外向内消隐（不到海报边缘即化入黑），金尘粒子弥散在树与法阵之间 -->
@@ -186,7 +186,7 @@ const branches = [
                PNG 源色为 #fce18c 等比缩放后的金梯度，与 .a-rune 源色同 → 叠同 filter 后像素级一致。
                width/height 不可删：PNG 头到达前浏览器靠它预留 1366×2049 占位，
                否则 .map-frame 塌缩为 0——法阵/热区/访客星图会整块叠到页首（CLS 0.87 的根因） -->
-          <img class="map-img" src={`${base}/分支图-final-gold.png`} width="1366" height="2049" alt="古巫祝脉分支图：法门、修炼常识、秘闻、闲文" loading="eager" fetchpriority="high" />
+          <img class="map-img" src={`${base}/分支图-final-gold.png`} width="1366" height="2049" alt="太易之音分支图：法门、修炼常识、秘闻、闲文" loading="eager" fetchpriority="high" />
           {branches.map((b) => (
             <a
               class="map-hotspot"
@@ -235,8 +235,8 @@ const branches = [
       </nav>
       <p class="foot-line"><span class="zl-zh">诸枝同源 · 各有所传</span><span class="zl-en">One Root, Four Branches · Each Its Own Transmission</span></p>
       <p class="foot-desc">
-        <span class="zl-zh">古巫祝脉，上古祝门传承总览。祝，咒也；以诵咒通窍开脉，锻炼神形，追求天人合一，万物一咒。
-        循脉而入：法门承咒法、偶景、鏖战、驻颜、真气疗愈五支，各有所传，另立神道法一门以辨香火，复有通神一脉以通神明；修炼常识辑录修炼基础、师承传承、
+        <span class="zl-zh">太易之音，上古祝门传承总览。祝，音也；以诵祝通窍开脉，锻炼神形，追求天人合一，万物一祝。
+        循脉而入：法门承祝法、偶景、鏖战、驻颜、真气疗愈五支，各有所传，另立神道法一门以辨香火，复有通神一脉以通神明；修炼常识辑录修炼基础、师承传承、
         修行境界与祝法养生问答；秘闻《神机秘闻》十一篇，辨神道、法界、轮回之实；闲文闲言散语，聊备一格。</span>
         <span class="zl-en">An overview of the heritage of the Ancient Gate of Zhu. Zhu is invocation: by chanting, the apertures open and the meridians unblock; body and spirit are tempered, seeking the union of Heaven and Man and the one invocation of all things. Enter by branch — the Paths carry five orthodox transmissions, Zhufa, Oujing, Aozhan, Zhuyanshu and Zhenqi Healing, each with its own teaching; Shendao is set apart to discern the way of incense faith, and Tongshen to commune with the divine. Cultivation Essentials gathers cultivation basics, lineages, realms, and answers on practice and health. Hidden Records: eleven revelations discerning the spirit way, the dharma-realm and rebirth. Essays: idle words, kept as they are.</span>
       </p>
