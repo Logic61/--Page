@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-15T14:42:04.709Z",
+  "updated": "2026-12-16T08:56:32.891Z",
   "all": {
-    "visitors": 1131,
-    "views": 1131,
+    "visitors": 1162,
+    "views": 1162,
     "countries": [
       {
         "code": "CN",
-        "visitors": 968,
-        "views": 968
+        "visitors": 999,
+        "views": 999
       },
       {
         "code": "HK",
@@ -59,7 +59,7 @@
       {
         "country": "CN",
         "name": "Zhejiang",
-        "views": 132
+        "views": 143
       },
       {
         "country": "CN",
@@ -103,6 +103,11 @@
       },
       {
         "country": "CN",
+        "name": "Sichuan",
+        "views": 11
+      },
+      {
+        "country": "CN",
         "name": "Hainan",
         "views": 10
       },
@@ -115,11 +120,6 @@
         "country": "CN",
         "name": "Henan",
         "views": 4
-      },
-      {
-        "country": "CN",
-        "name": "Sichuan",
-        "views": 3
       },
       {
         "country": "CN",
@@ -154,13 +154,13 @@
     ]
   },
   "d30": {
-    "visitors": 324,
-    "views": 324,
+    "visitors": 354,
+    "views": 354,
     "countries": [
       {
         "code": "CN",
-        "visitors": 283,
-        "views": 283
+        "visitors": 313,
+        "views": 313
       },
       {
         "code": "CA",
@@ -176,13 +176,18 @@
     "regions": [
       {
         "country": "CN",
+        "name": "Zhejiang",
+        "views": 28
+      },
+      {
+        "country": "CN",
         "name": "Shanghai",
         "views": 27
       },
       {
         "country": "CN",
-        "name": "Zhejiang",
-        "views": 17
+        "name": "Sichuan",
+        "views": 10
       },
       {
         "country": "CN",
@@ -212,11 +217,6 @@
       {
         "country": "CN",
         "name": "Shaanxi",
-        "views": 2
-      },
-      {
-        "country": "CN",
-        "name": "Sichuan",
         "views": 2
       },
       {
