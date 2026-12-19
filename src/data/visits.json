@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-17T22:51:14.386Z",
+  "updated": "2026-12-19T08:05:30.255Z",
   "all": {
-    "visitors": 1185,
-    "views": 1185,
+    "visitors": 1206,
+    "views": 1206,
     "countries": [
       {
         "code": "CN",
-        "visitors": 1022,
-        "views": 1022
+        "visitors": 1043,
+        "views": 1043
       },
       {
         "code": "HK",
@@ -69,7 +69,7 @@
       {
         "country": "CN",
         "name": "Shanghai",
-        "views": 45
+        "views": 49
       },
       {
         "country": "CN",
@@ -90,6 +90,11 @@
         "country": "CN",
         "name": "Chongqing",
         "views": 19
+      },
+      {
+        "country": "CN",
+        "name": "Hubei",
+        "views": 16
       },
       {
         "country": "US",
@@ -138,7 +143,7 @@
       },
       {
         "country": "CN",
-        "name": "Hubei",
+        "name": "Heilongjiang",
         "views": 1
       },
       {
@@ -154,13 +159,13 @@
     ]
   },
   "d30": {
-    "visitors": 376,
-    "views": 376,
+    "visitors": 387,
+    "views": 387,
     "countries": [
       {
         "code": "CN",
-        "visitors": 335,
-        "views": 335
+        "visitors": 346,
+        "views": 346
       },
       {
         "code": "CA",
@@ -177,12 +182,17 @@
       {
         "country": "CN",
         "name": "Zhejiang",
-        "views": 44
+        "views": 38
       },
       {
         "country": "CN",
         "name": "Shanghai",
-        "views": 27
+        "views": 31
+      },
+      {
+        "country": "CN",
+        "name": "Hubei",
+        "views": 16
       },
       {
         "country": "CN",
@@ -206,12 +216,12 @@
       },
       {
         "country": "CN",
-        "name": "Jiangsu",
-        "views": 4
+        "name": "Henan",
+        "views": 3
       },
       {
         "country": "CN",
-        "name": "Henan",
+        "name": "Jiangsu",
         "views": 3
       },
       {
@@ -226,7 +236,7 @@
       },
       {
         "country": "CN",
-        "name": "Hubei",
+        "name": "Heilongjiang",
         "views": 1
       },
       {
