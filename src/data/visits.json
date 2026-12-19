@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-19T08:05:30.255Z",
+  "updated": "2026-12-19T22:14:32.441Z",
   "all": {
-    "visitors": 1206,
-    "views": 1206,
+    "visitors": 1228,
+    "views": 1228,
     "countries": [
       {
         "code": "CN",
-        "visitors": 1043,
-        "views": 1043
+        "visitors": 1065,
+        "views": 1065
       },
       {
         "code": "HK",
@@ -64,7 +64,7 @@
       {
         "country": "CN",
         "name": "Guangdong",
-        "views": 58
+        "views": 59
       },
       {
         "country": "CN",
@@ -159,13 +159,13 @@
     ]
   },
   "d30": {
-    "visitors": 387,
-    "views": 387,
+    "visitors": 409,
+    "views": 409,
     "countries": [
       {
         "code": "CN",
-        "visitors": 346,
-        "views": 346
+        "visitors": 368,
+        "views": 368
       },
       {
         "code": "CA",
@@ -202,7 +202,7 @@
       {
         "country": "CN",
         "name": "Guangdong",
-        "views": 8
+        "views": 9
       },
       {
         "country": "CN",
