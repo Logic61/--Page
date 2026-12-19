@@ -53,5 +53,16 @@ jobs:
           fi
           git commit -m "chore(visits): 每日访问数据快照"
           git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            if timeout -k 10s 90s git push origin HEAD:main; then
+              break
+            else
+              status=$?
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              exit "$status"
+            fi
+            echo "推送失败（退出码 $status），$((attempt * 10)) 秒后重试"
+            sleep $((attempt * 10))
+          done
           gh workflow run deploy.yml --ref main
