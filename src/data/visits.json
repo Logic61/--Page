@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-20T22:30:24.035Z",
+  "updated": "2026-12-22T01:31:06.231Z",
   "all": {
-    "visitors": 1236,
-    "views": 1236,
+    "visitors": 1263,
+    "views": 1263,
     "countries": [
       {
         "code": "CN",
-        "visitors": 1073,
-        "views": 1073
+        "visitors": 1099,
+        "views": 1099
       },
       {
         "code": "HK",
@@ -41,8 +41,8 @@
       },
       {
         "code": "SG",
-        "visitors": 3,
-        "views": 3
+        "visitors": 4,
+        "views": 4
       },
       {
         "code": "GE",
@@ -159,13 +159,13 @@
     ]
   },
   "d30": {
-    "visitors": 417,
-    "views": 417,
+    "visitors": 412,
+    "views": 412,
     "countries": [
       {
         "code": "CN",
-        "visitors": 376,
-        "views": 376
+        "visitors": 370,
+        "views": 370
       },
       {
         "code": "CA",
@@ -176,6 +176,11 @@
         "code": "HK",
         "visitors": 15,
         "views": 15
+      },
+      {
+        "code": "SG",
+        "visitors": 1,
+        "views": 1
       }
     ],
     "regions": [
@@ -211,27 +216,22 @@
       },
       {
         "country": "CN",
-        "name": "Hebei",
-        "views": 4
-      },
-      {
-        "country": "CN",
-        "name": "Henan",
-        "views": 3
-      },
-      {
-        "country": "CN",
         "name": "Jiangsu",
         "views": 3
       },
       {
         "country": "CN",
-        "name": "Shaanxi",
+        "name": "Henan",
         "views": 2
       },
       {
         "country": "CN",
         "name": "Beijing",
+        "views": 1
+      },
+      {
+        "country": "CN",
+        "name": "Hebei",
         "views": 1
       },
       {
