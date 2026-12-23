@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-22T01:31:06.231Z",
+  "updated": "2026-12-23T23:44:42.533Z",
   "all": {
-    "visitors": 1263,
-    "views": 1263,
+    "visitors": 1273,
+    "views": 1273,
     "countries": [
       {
         "code": "CN",
-        "visitors": 1099,
-        "views": 1099
+        "visitors": 1109,
+        "views": 1109
       },
       {
         "code": "HK",
@@ -69,7 +69,7 @@
       {
         "country": "CN",
         "name": "Shanghai",
-        "views": 50
+        "views": 51
       },
       {
         "country": "CN",
@@ -159,13 +159,13 @@
     ]
   },
   "d30": {
-    "visitors": 412,
-    "views": 412,
+    "visitors": 374,
+    "views": 374,
     "countries": [
       {
         "code": "CN",
-        "visitors": 370,
-        "views": 370
+        "visitors": 332,
+        "views": 332
       },
       {
         "code": "CA",
@@ -192,7 +192,7 @@
       {
         "country": "CN",
         "name": "Shanghai",
-        "views": 32
+        "views": 23
       },
       {
         "country": "CN",
