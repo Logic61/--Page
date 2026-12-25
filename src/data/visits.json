@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T23:31:35.416Z",
+  "updated": "2026-12-25T23:27:29.242Z",
   "all": {
     "visitors": 1292,
     "views": 1292,
@@ -159,13 +159,13 @@
     ]
   },
   "d30": {
-    "visitors": 387,
-    "views": 387,
+    "visitors": 378,
+    "views": 378,
     "countries": [
       {
         "code": "CN",
-        "visitors": 350,
-        "views": 350
+        "visitors": 341,
+        "views": 341
       },
       {
         "code": "CA",
