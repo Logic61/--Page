@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-25T23:27:29.242Z",
+  "updated": "2026-12-26T22:49:58.760Z",
   "all": {
-    "visitors": 1292,
-    "views": 1292,
+    "visitors": 1303,
+    "views": 1303,
     "countries": [
       {
         "code": "CN",
-        "visitors": 1128,
-        "views": 1128
+        "visitors": 1139,
+        "views": 1139
       },
       {
         "code": "HK",
@@ -69,7 +69,7 @@
       {
         "country": "CN",
         "name": "Shanghai",
-        "views": 51
+        "views": 52
       },
       {
         "country": "CN",
@@ -110,6 +110,11 @@
         "country": "CN",
         "name": "Sichuan",
         "views": 11
+      },
+      {
+        "country": "CN",
+        "name": "Fujian",
+        "views": 10
       },
       {
         "country": "CN",
@@ -159,13 +164,13 @@
     ]
   },
   "d30": {
-    "visitors": 378,
-    "views": 378,
+    "visitors": 379,
+    "views": 379,
     "countries": [
       {
         "code": "CN",
-        "visitors": 341,
-        "views": 341
+        "visitors": 342,
+        "views": 342
       },
       {
         "code": "CA",
@@ -192,12 +197,17 @@
       {
         "country": "CN",
         "name": "Shanghai",
-        "views": 23
+        "views": 24
       },
       {
         "country": "CN",
         "name": "Hubei",
         "views": 16
+      },
+      {
+        "country": "CN",
+        "name": "Fujian",
+        "views": 10
       },
       {
         "country": "CN",
