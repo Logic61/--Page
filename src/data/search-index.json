@@ -1791,5 +1791,38 @@
     "titleEn": "《Aimless Moaning》",
     "snippetEn": "It has been a long time since I published a new article — laziness, plus questions answered and talked through in the group, so nothing got written; today happens to be the Spring Festival of Year 26, the New Year approaching, so let me write a little of these years' reflections.",
     "categoryEn": "Essays"
+  },
+  {
+    "type": "page",
+    "id": "xianwen-zhu-method-intro",
+    "title": "《祝法介绍》",
+    "snippet": "巫，祝也：而祝则祭主，沟通神明、世间。大祝、小祝、丧祝、甸祝、诅祝、司祝、男巫、女巫，兼及祝祷与祝由。",
+    "category": "闲文",
+    "url": "/xianwen/zhu-method-intro",
+    "titleEn": "《An Introduction to the Zhu Method》",
+    "snippetEn": "Wu is zhu: the zhu is the chief sacrificer, communing between the gods and the world. The zhu is the great chief sacrificer among the wu — one kind of wu.",
+    "categoryEn": "Essays"
+  },
+  {
+    "type": "page",
+    "id": "xianwen-wu-zhu-lineage",
+    "title": "《巫祝脉络》",
+    "snippet": "巫之总体宏观与巫祝之体系：从氏族时代处于权力之巅的巫，到巫道合流，以及祭祀体系与巫医体系两大脉络。",
+    "category": "闲文",
+    "url": "/xianwen/wu-zhu-lineage",
+    "titleEn": "《The Wu-Zhu Lineage》",
+    "snippetEn": "The wu in the broad sweep and the wu-zhu system: from a class at the summit of social power, through the merge of wu and Dao, to the two great systems of rites and healer-shamans.",
+    "categoryEn": "Essays"
+  },
+  {
+    "type": "page",
+    "id": "xianwen-esoteric-transmission",
+    "title": "《隐秘传承》",
+    "snippet": "特殊隐秘巫的修炼、巫祝传承与流转总结：祝术与灵魂的秘密如何成为修炼法门，静定、存思、音决与役使鬼神的传承。",
+    "category": "闲文",
+    "url": "/xianwen/esoteric-transmission",
+    "titleEn": "《The Secret Transmission》",
+    "snippetEn": "The cultivation of the secret wu, the wu-zhu transmission and a summary of its turning: how the secrets of invocation and soul became gates of cultivation.",
+    "categoryEn": "Essays"
   }
 ]

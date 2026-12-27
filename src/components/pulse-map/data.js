@@ -24,7 +24,7 @@ export const pulseTree = {
       name: '真气疗愈',
       type: 'major',
       glyph: '气',
-      route: '/zhenqi',
+      route: '/zhenqi/jieshao',
       children: [
         { id: 'waiqi', name: '外气', type: 'normal' },
         { id: 'shenqi', name: '神气', type: 'normal' },
@@ -36,7 +36,7 @@ export const pulseTree = {
       name: '偶景',
       type: 'major',
       glyph: '景',
-      route: '/oujing',
+      route: '/oujing/jieshao',
       children: [
         { id: 'daolv', name: '道侣', type: 'normal' },
         { id: 'ouying', name: '偶影', type: 'normal' },
@@ -48,7 +48,7 @@ export const pulseTree = {
       name: '鏖战法',
       type: 'major',
       glyph: '战',
-      route: '/aozhan',
+      route: '/aozhan/jieshao',
       children: [
         { id: 'danji', name: '丹基', type: 'normal' },
         { id: 'fangzhong', name: '房中', type: 'normal' },
@@ -60,7 +60,7 @@ export const pulseTree = {
       name: '驻颜术',
       type: 'major',
       glyph: '颜',
-      route: '/zhuyanshu',
+      route: '/zhuyanshu/jieshao',
       children: [
         { id: 'zhuyan', name: '驻颜', type: 'normal' },
         { id: 'yangrong', name: '养容', type: 'normal' },

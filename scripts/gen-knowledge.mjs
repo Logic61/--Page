@@ -404,8 +404,29 @@ const PAGES = [
     category: '闲文',
     url: '/xianwen/aimless-musing',
   },
+  {
+    id: 'xianwen-zhu-method-intro',
+    title: '《祝法介绍》',
+    snippet: '巫，祝也：而祝则祭主，沟通神明、世间。大祝、小祝、丧祝、甸祝、诅祝、司祝、男巫、女巫，兼及祝祷与祝由。',
+    category: '闲文',
+    url: '/xianwen/zhu-method-intro',
+  },
+  {
+    id: 'xianwen-wu-zhu-lineage',
+    title: '《巫祝脉络》',
+    snippet: '巫之总体宏观与巫祝之体系：从氏族时代处于权力之巅的巫，到巫道合流，以及祭祀体系与巫医体系两大脉络。',
+    category: '闲文',
+    url: '/xianwen/wu-zhu-lineage',
+  },
+  {
+    id: 'xianwen-esoteric-transmission',
+    title: '《隐秘传承》',
+    snippet: '特殊隐秘巫的修炼、巫祝传承与流转总结：祝术与灵魂的秘密如何成为修炼法门，静定、存思、音决与役使鬼神的传承。',
+    category: '闲文',
+    url: '/xianwen/esoteric-transmission',
+  },
 ];
-// 英文侧：法门五个篇章手写；闲文二十四篇从 xianwen.en.ts 按 slug 取（id 去掉 'xianwen-' 前缀）
+// 英文侧：法门五个篇章手写；闲文各篇从 xianwen.en.ts 按 slug 取（id 去掉 'xianwen-' 前缀）
 const PAGES_EN = {
   'famen-tixi': {
     titleEn: '《The Systems of Past and Present》',

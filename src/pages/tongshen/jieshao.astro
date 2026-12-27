@@ -11,9 +11,8 @@ const title = '通神 · 法门介绍';
 const description =
   '通神之详说：巫师萨满与通灵者，或习得，或被选；神明有等级，血脉有亲疏；通神者不拘于群；通神成功只是起步，四途由此分流——通神者、侍神者、神使、密修者。';
 
-// 本脉页序：总览 → 介绍 → 联系我们（与总览页一致）
+// 本脉页序：介绍 → 联系我们（无报名页，末站归到联系页）
 const steps = [
-  { label: '总览', href: '/tongshen', en: 'Overview' },
   { label: '介绍', href: '/tongshen/jieshao', en: 'Introduction' },
   { label: '联系我们', href: '/lianxi', en: 'Contact Us' },
 ];
@@ -199,8 +198,8 @@ const chapters = [
     />
   </GateIntro>
 
-  {/* 中间页只给两个去处：总览 · 联系我们 */}
-  <BranchSteps steps={steps} current={1} />
+  {/* 本脉只给一个去处：联系我们 */}
+  <BranchSteps steps={steps} current={0} />
 
   <Comments />
 </BranchLayout>

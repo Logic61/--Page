@@ -1,11 +1,16 @@
 // ============================================================
-// 闲文二十四篇 · 英文版（/xianwen 列表页与正文页 EN 模式）
+// 闲文 · 英文版（/xianwen 列表页与正文页 EN 模式）
 // 与 src/data/xianwen.ts 逐篇对应（id 相同），正文为其全篇英译；
 // 中文原文只字未改，本文件只提供 en 侧内容。
 // 篇目顺序、章节结构与中文版一致，原文标记（【】等）保留。
 // ============================================================
 
 import type { XwChapter } from './xianwen';
+import {
+  esotericTransmissionEnChapters,
+  wuZhuLineageEnChapters,
+  zhuMethodIntroEnChapters,
+} from './xianwen-zhoufa.ts';
 
 export interface XwEssayEn {
   id: string;
@@ -258,7 +263,6 @@ export const essaysEn: XwEssayEn[] = [
           { t: 'p', text: 'Then someone says: if passing means that, to hell with this cultivation!!!' },
           { t: 'p', text: 'Ah — congratulations!!!' },
           { t: 'p', text: 'Successfully sieved out.' },
-          { t: 'p', text: 'You may rage, may not care, may curse — but this is reality!!!' },
           { t: 'p', text: 'Either you do it, or you fail!!!!' },
           { t: 'p', text: 'Whether the examples above, or the rumored "kill your wife to prove the Way," or severing an arm to offer to the Buddha, or quitting sex, eating shit, sleeping with someone, or whatever else — most trials are sieving-by-every-means, eliminating a person, even to the extremes of anti-human-nature, anti-emotion, anti-cognition, anti-values. In such a situation — how many can pass?!!!' },
           { t: 'p', text: 'Of course, among these there are deliberate vexations: for example, some people, once found, are clung to by devotees past all bearing, and the master does not wish to take them in, etc. — in such cases he may deliberately make things hard.' },
@@ -1117,5 +1121,26 @@ export const essaysEn: XwEssayEn[] = [
         ],
       },
     ],
+  },
+  {
+    id: 'zhu-method-intro',
+    num: '25',
+    title: 'An Introduction to the Zhu Method',
+    summary: 'Wu is zhu: the zhu is the chief sacrificer, communing between the gods and the world. The zhu is the great chief sacrificer among the wu — one kind of wu.',
+    chapters: zhuMethodIntroEnChapters,
+  },
+  {
+    id: 'wu-zhu-lineage',
+    num: '26',
+    title: 'The Wu-Zhu Lineage',
+    summary: 'The wu in the broad sweep and the wu-zhu system: from a class at the summit of social power, through the merge of wu and Dao, to the two great systems of rites and healer-shamans.',
+    chapters: wuZhuLineageEnChapters,
+  },
+  {
+    id: 'esoteric-transmission',
+    num: '27',
+    title: 'The Secret Transmission',
+    summary: 'The cultivation of the secret wu, the wu-zhu transmission and a summary of its turning: how the secrets of invocation and soul became gates of cultivation.',
+    chapters: esotericTransmissionEnChapters,
   },
 ];

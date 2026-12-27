@@ -9,9 +9,9 @@
 //
 // 两种栏目：
 //   site   —— 全站板块：首页 · 法门 · 秘闻 · 修炼常识 · 闲文 · 联系我们（/miwen、/changshi、/famen、/xianwen、/lianxi）
-//   zhoufa —— 咒法板块（与其他法门分脉页同一版式）：
-//             左上角「返回法门列表」，栏内「返回总目录 · 祝法介绍 · 巫祝脉络 · 隐秘传承 · 体系学习」。
-// 当前栏目由路径自动判定（/zhoufa 开头即用咒法栏），也可用 variant / active 显式指定。
+//   zhoufa —— 祝法板块（与其他法门分脉页同一版式）：
+//             左上角「返回法门列表」，栏内「返回总目录 · 祝法课程 · 体系学习 · 报名须知」。
+// 当前栏目由路径自动判定（/zhoufa 开头即用祝法栏），也可用 variant / active 显式指定。
 // ============================================================
 
 import LangToggle from './LangToggle.astro';
@@ -25,9 +25,6 @@ interface Props {
     | 'xianwen'
     | 'lianxi'
     | 'zhoufa-home'
-    | 'zhoufa-jieshao'
-    | 'zhoufa-mailuo'
-    | 'zhoufa-yinmi'
     | 'zhoufa-xuexi'
     | 'zhoufa-kecheng'
     | 'zhoufa-baoming';
@@ -35,8 +32,8 @@ interface Props {
   showSearch?: boolean;
   /** 是否在栏内提供明暗切换（页内固定玄金时不必开启） */
   showTheme?: boolean;
-  /** 'zhoufa'：咒法板块内页顶栏（左上角「返回法门列表」+ 返回总目录 / 祝法介绍 / 巫祝脉络 / 隐秘传承 / 体系学习）。
-      缺省时按路径自动判定：/zhoufa 开头的页面用咒法栏，其余页面用全站板块栏。 */
+  /** 'zhoufa'：祝法板块内页顶栏（左上角「返回法门列表」+ 返回总目录 / 祝法课程 / 体系学习 / 报名须知）。
+      缺省时按路径自动判定：/zhoufa 开头的页面用祝法栏，其余页面用全站板块栏。 */
   variant?: 'site' | 'zhoufa';
   /** 左上角返回入口；zhoufa 栏缺省即「返回法门列表」→ /famen/chuanshou，传空串可关掉 */
   backHref?: string;
@@ -58,14 +55,10 @@ const siteItems = [
   { key: 'lianxi', href: '/lianxi', label: '联系我们', en: 'Contact', glyph: '联' },
 ];
 
-/* 咒法板块内页顶栏：返回总目录 + 太易之音三页（祝法介绍 / 巫祝脉络 / 隐秘传承）+ 体系学习。
-   太易之音的内容即按这三页分置：祝之由来与祝之相关在前，巫之宏观与两大体系在中，
-   隐秘修炼、巫祝传承与流转总结在后。 */
+/* 祝法板块内页顶栏：祝法正文已迁入闲文，本栏直接以三类课程为主页。 */
 const zhoufaItems = [
   { key: 'zhoufa-home', href: '/', label: '返回总目录', en: 'Index', glyph: '目' },
-  { key: 'zhoufa-jieshao', href: '/zhoufa/jieshao', label: '祝法介绍', en: 'Introduction', glyph: '祝' },
-  { key: 'zhoufa-mailuo', href: '/zhoufa/mailuo', label: '巫祝脉络', en: 'Wu-Zhu Lineage', glyph: '脉' },
-  { key: 'zhoufa-yinmi', href: '/zhoufa/yinmi', label: '隐秘传承', en: 'Esoteric Lineage', glyph: '传' },
+  { key: 'zhoufa-kecheng', href: '/zhoufa', label: '祝法课程', en: 'Courses', glyph: '课' },
   { key: 'zhoufa-xuexi', href: '/zhoufa/xuexi', label: '体系学习', en: 'Study', glyph: '学' },
   { key: 'zhoufa-baoming', href: '/zhoufa/baoming', label: '报名须知', en: 'Enrollment', glyph: '报' },
 ];
@@ -79,19 +72,13 @@ const guessed =
   variant === 'zhoufa'
     ? path === '/'
       ? 'zhoufa-home'
-      : path.startsWith('/zhoufa/jieshao')
-        ? 'zhoufa-jieshao'
-        : path.startsWith('/zhoufa/mailuo')
-          ? 'zhoufa-mailuo'
-          : path.startsWith('/zhoufa/yinmi')
-            ? 'zhoufa-yinmi'
-            : path.startsWith('/zhoufa/xuexi')
-              ? 'zhoufa-xuexi'
-              : path.startsWith('/zhoufa/kecheng')
-                ? 'zhoufa-kecheng'
-                : path.startsWith('/zhoufa/baoming')
-                  ? 'zhoufa-baoming'
-                  : ''
+      : path === '/zhoufa' || path.startsWith('/zhoufa/kecheng')
+        ? 'zhoufa-kecheng'
+        : path.startsWith('/zhoufa/xuexi')
+          ? 'zhoufa-xuexi'
+          : path.startsWith('/zhoufa/baoming')
+            ? 'zhoufa-baoming'
+            : ''
     : path === '/'
       ? 'home'
       : path.startsWith('/famen')
@@ -129,7 +116,7 @@ const backLabelEn = Astro.props.backLabelEn ?? 'Back to All Paths';
         <span class="gnav-seal-plate">
           <img
             class="gnav-seal-img"
-            src={`${base}/巫/巫字.png`}
+            src={`${base}/祝字.png`}
             alt=""
             width="155"
             height="153"
@@ -340,7 +327,7 @@ const backLabelEn = Astro.props.backLabelEn ?? 'Back to All Paths';
     flex: none;
   }
 
-  /* 金印：印面为鎏金渐变，印文用 /巫/巫字.png（白底黑字）
+  /* 金印：印面为鎏金渐变，印文用 /祝字.png（白底黑字）
      以 multiply 混色压进印面——白底吃成金色、笔画沉为深铜，即传统钤印效果 */
   .gnav-seal {
     position: relative;
@@ -389,7 +376,7 @@ const backLabelEn = Astro.props.backLabelEn ?? 'Back to All Paths';
     border-bottom: 1px solid var(--gn-gold);
   }
 
-  /* 透明裁切层：把原图四周留白裁掉一点，让「巫」字在印面里更大更利落 */
+  /* 透明裁切层：把原图四周留白裁掉一点，让「祝」字在印面里更大更利落 */
   .gnav-seal-plate {
     position: absolute;
     inset: 1px;
@@ -400,7 +387,7 @@ const backLabelEn = Astro.props.backLabelEn ?? 'Back to All Paths';
 
   /* 原图是「白底黑字」：反相后背景转黑、笔画转亮，再染成暖金，
      以 screen 叠到暗印面上——黑背景等于透明，只留金色笔画。
-     这样既用上 /巫/巫字 原图，笔画又是「亮底压暗底」，小尺寸下更清晰。 */
+     这样既用上 /祝字.png，笔画又是「亮底压暗底」，小尺寸下更清晰。 */
   .gnav-seal-img {
     width: 100%;
     height: 100%;

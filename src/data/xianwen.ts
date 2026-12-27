@@ -1,5 +1,11 @@
+import {
+  esotericTransmissionChapters,
+  wuZhuLineageChapters,
+  zhuMethodIntroChapters,
+} from './xianwen-zhoufa.ts';
+
 // ============================================================
-// 闲文二十四篇 · 数据源
+// 闲文数据源（其一至二十四 + 原祝法栏目迁入的三篇）
 // 正文（chaptersWhy / chaptersSeek / chaptersDaily）由 .qa/gzh-gen.mjs
 // 自 docx 抽取文本机械生成；其四至其二十四（chaptersWhatIs 等）由 .qa/xw-new.mjs
 // 自 .qa/gzh/闲文新篇-原样粘贴.txt、.qa/gzh/闲文新篇二-原样粘贴.txt 机械生成
@@ -10,7 +16,12 @@
 // 的分篇规则后重跑，勿手改数组。
 // ============================================================
 
-export type XwBlock = { t: 'p' | 'h4' | 'quote' | 'note' | 'items'; text?: string; items?: string[] };
+export type XwBlock = {
+  t: 'p' | 'h4' | 'quote' | 'note' | 'items' | 'office';
+  text?: string;
+  items?: string[];
+  pairs?: [string, string][];
+};
 
 export interface XwChapter {
   num?: string;
@@ -260,10 +271,8 @@ const chaptersSeek = [
       { t: 'p', text: '比如：你是男的，我让你从此不近色，几个人可过？【都不说戒色了，多少人TMD连撸管都戒不掉，还谈修炼。。。这里表达的意思是坚持，而非修炼一定要什么戒色】' },
       { t: 'p', text: '比如：端碗屎让你吃，几个人能做到？' },
       { t: 'p', text: '比如：你是个漂亮的妹子，我要睡你，几个人能做到？' },
-      { t: 'p', text: '这时候可能说，TMD要是过这种事情，这修炼不要也罢！！！' },
       { t: 'p', text: '欸，恭喜你！！！' },
       { t: 'p', text: '成功被筛掉。' },
-      { t: 'p', text: '你可能愤怒，你可能无所谓，可能破口大骂等等，但是，这就是现实！！！' },
       { t: 'p', text: '要么去做，要么不过！！！！' },
       { t: 'p', text: '无论是上面的举例，还是传闻的杀妻证，还是断臂供佛，还是什么戒色，吃屎，陪睡等等还是其它什么等等，大多考核都是尽一切办法赛选，把人干掉的事情，甚至无比极端，反人性，反情感，反认知，反三观等等，你说这种情况，有几个人能过？！！！' },
       { t: 'p', text: '当然，这种情况里面，是有故意刁难的，比如某些人被找到了，被舔狗粘的不胜其烦，不想收的，等等情况，可能会故意刁难。' },
@@ -1243,6 +1252,30 @@ export const essays: XwEssay[] = [
     chapters: chaptersAimlessMusing,
   },
   // <<< 闲文新篇条目
+  {
+    id: 'zhu-method-intro',
+    num: '二十五',
+    glyph: '祝',
+    title: '祝法介绍',
+    summary: '巫，祝也：而祝则祭主，沟通神明、世间。祝为巫中的大主祭，分大祝、小祝、丧祝、甸祝、诅祝、司祝、男巫、女巫等；祝祷与祝由，皆此脉所传。',
+    chapters: zhuMethodIntroChapters,
+  },
+  {
+    id: 'wu-zhu-lineage',
+    num: '二十六',
+    glyph: '脉',
+    title: '巫祝脉络',
+    summary: '巫之总体宏观与巫祝之体系：从氏族时代处于权力之巅的巫，到巫道合流，以及祭祀体系与巫医体系两大脉络。',
+    chapters: wuZhuLineageChapters,
+  },
+  {
+    id: 'esoteric-transmission',
+    num: '二十七',
+    glyph: '传',
+    title: '隐秘传承',
+    summary: '特殊隐秘巫的修炼、巫祝传承与流转总结：祝术与灵魂的秘密如何成为修炼法门，静定、存思、音决与役使鬼神的传承，兼及巫这一阶层的起落。',
+    chapters: esotericTransmissionChapters,
+  },
 ];
 
 export const findEssay = (id: string) => essays.find((e) => e.id === id);

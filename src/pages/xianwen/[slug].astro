@@ -30,10 +30,27 @@ export function getStaticPaths() {
 
 const { essay, essayEn, prev, next } = Astro.props;
 
-// 双语正文：两套章节数据在同一文件内渲染，scoped 样式才能覆盖到
+// 双语正文：两套章节数据在同一文件内渲染，scoped 样式才能覆盖到。
+// 标题下的提要即原文首句，正文里与之相同的那一段不再重复渲染。
+const dropSummaryLead = (chapters: typeof essay.chapters, summary: string) => {
+  let dropped = false;
+  return chapters
+    .map((c) => ({
+      ...c,
+      blocks: c.blocks.filter((b) => {
+        if (!dropped && b.t === 'p' && b.text === summary) {
+          dropped = true;
+          return false;
+        }
+        return true;
+      }),
+    }))
+    .filter((c) => c.num || c.title || c.blocks.length > 0);
+};
+
 const bodies = [
-  { cls: 'zl-zh', chapters: essay.chapters },
-  ...(essayEn ? [{ cls: 'zl-en', chapters: essayEn.chapters }] : []),
+  { cls: 'zl-zh', chapters: dropSummaryLead(essay.chapters, essay.summary) },
+  ...(essayEn ? [{ cls: 'zl-en', chapters: dropSummaryLead(essayEn.chapters, essayEn.summary) }] : []),
 ];
 
 const title = essay.title + ' · 闲文 · 上古祝门';
@@ -86,6 +103,17 @@ const description = essay.summary;
                         <aside class="xw-note">
                           <p>{b.text}</p>
                         </aside>
+                      );
+                    if (b.t === 'office')
+                      return (
+                        <dl class="xw-office">
+                          {b.pairs?.map(([k, v]) => (
+                            <div>
+                              <dt class="kai">{k}</dt>
+                              <dd>{v}</dd>
+                            </div>
+                          ))}
+                        </dl>
                       );
                     return (
                       <ul class="xw-entries">
@@ -421,6 +449,36 @@ const description = essay.summary;
     color: var(--bone-faint);
     font-size: 0.86rem;
     line-height: 2.05;
+  }
+
+  .xw-office {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 1.2rem 0 0;
+    border-top: 1px solid var(--ink-line);
+    border-left: 1px solid var(--ink-line);
+  }
+  .xw-office div {
+    padding: 1.05rem 1.15rem;
+    border-right: 1px solid var(--ink-line);
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .xw-office dt {
+    color: var(--gold-bright);
+    font-size: 1.08rem;
+    letter-spacing: 0.16em;
+  }
+  .xw-office dd {
+    margin: 0.45rem 0 0;
+    color: var(--bone-dim);
+    font-size: 0.84rem;
+    line-height: 1.8;
+  }
+  @media (max-width: 720px) {
+    .xw-office { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 420px) {
+    .xw-office { grid-template-columns: 1fr; }
   }
 
   .xw-back {

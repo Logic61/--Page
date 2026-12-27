@@ -10,10 +10,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const title = '偶景报名 · 愿者自来';
 const description = '偶景报名准备、报名要求、注意事项与报名办法：一切内容未经报备、允许不得外泄；修法可学，课程不卖；愿者来，不强迫，不强求，请大家考虑清楚。';
 
-// 顶栏入口：与分脉首页一致
+// 顶栏入口：本脉直接给功法内容与报名须知
 const navItems = [
   { href: '/', label: '返回总目录', en: 'Index' },
-  { href: `${base}/oujing`, label: '总览', en: 'Overview' },
   { href: `${base}/oujing/jieshao`, label: '功法内容', en: 'Method' },
   { href: `${base}/oujing/baoming`, label: '报名须知', en: 'Enrollment' },
 ];
@@ -216,12 +215,6 @@ const chapters = [
           <p><Zl zh="扫码添加 · 微信好友" en="Scan to add me on WeChat" /></p>
         </div>
       </div>
-      <p class="contact-line">
-        <Zl
-          zh="与群主沟通，填写相关信息，且愿意报名后，按相关流程进行。确定好课程之后，通过微信或支付宝付款。"
-          en="Speak with the group owner, fill in the relevant information, and once you are willing to enroll, the process proceeds accordingly. After the course is settled, payment is made via WeChat or Alipay."
-        />
-      </p>
     </div>
   </section>
 
