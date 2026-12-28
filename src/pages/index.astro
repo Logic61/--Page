@@ -99,6 +99,15 @@ const branches = [
         var r = document.documentElement;
         if (l === 'en') { r.setAttribute('data-lang', 'en'); r.lang = 'en'; }
         else r.setAttribute('data-lang', 'zh');
+        // 移动端/手机内置浏览器兜底（QQ/微信 WebView 或折叠屏/大屏手机有时视口宽度 > 768px）：
+        // 只要命中窄屏、移动 UA 或粗指针触屏，就在首帧前挂上 is-mobile 类，确保走轻量移动首页
+        var ua = navigator.userAgent || '';
+        var isMobileUa = /Android|iPhone|iPod|Mobile|MQQBrowser|QQ\/|MicroMessenger/i.test(ua);
+        var isNarrow = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+        var isCoarse = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse) and (max-width: 1024px)').matches;
+        if (isMobileUa || isNarrow || isCoarse) {
+          r.classList.add('is-mobile');
+        }
       })();
     </script>
   </head>
@@ -319,9 +328,10 @@ const branches = [
       </div>
       <script is:inline>
         (function () {
-          // 仅桌面端（>=769px）挂载九星芒法阵，移动端完全跳过 2000+ SVG 节点与 17 张雷纹图
+          // 仅桌面端（非 is-mobile 且 >=769px）挂载九星芒法阵，移动端完全跳过 2000+ SVG 节点与 17 张雷纹图
           var mq = window.matchMedia('(min-width: 769px)');
           function mountArray() {
+            if (document.documentElement.classList.contains('is-mobile')) return;
             var host = document.getElementById('desktopArrayHost');
             var tpl = document.getElementById('desktopArrayTpl');
             if (!host || !tpl || host.childElementCount > 0) return;
@@ -379,7 +389,7 @@ const branches = [
       (function () {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         // 移动端使用轻量独立首页，不渲染法阵，无需跑 3 秒 rAF 帧率采样
-        if (window.matchMedia('(max-width: 768px)').matches) return;
+        if (document.documentElement.classList.contains('is-mobile') || window.matchMedia('(max-width: 768px)').matches) return;
         function measure() {
           var frames = 0, start = performance.now(), sum = 0, last = start;
           function tick(t) {
@@ -713,9 +723,236 @@ const branches = [
     text-justify: inter-ideograph;
   }
 
-  /* ---- 移动端独立首页（<=768px 显示，桌面端隐藏） ---- */
+  /* ---- 移动端独立首页（<=768px 或 html.is-mobile 显示，桌面端隐藏） ---- */
   .m-home {
     display: none;
+    width: min(100% - 2rem, 32rem);
+    margin-inline: auto;
+    padding: 1.75rem 0 1.25rem;
+  }
+
+  .m-hero {
+    text-align: center;
+    padding: 0.4rem 0 1.35rem;
+  }
+
+  .m-crest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-bottom: 1.05rem;
+  }
+
+  .m-crest-line {
+    flex: 1;
+    max-width: 4.5rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(240, 213, 159, 0.55), transparent);
+  }
+
+  .m-seal {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 6px;
+    border: 1px solid rgba(240, 213, 159, 0.48);
+    border-radius: 6px;
+    background: linear-gradient(180deg, #1b130b 0%, #0d0905 100%);
+    box-shadow: inset 0 0 0 1px rgba(248, 220, 160, 0.14);
+    overflow: hidden;
+  }
+
+  .m-seal img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .m-title {
+    font-size: clamp(1.95rem, 8vw, 2.45rem);
+    font-weight: 600;
+    letter-spacing: 0.34em;
+    text-indent: 0.34em;
+    line-height: 1.25;
+    color: #f6e0a2;
+  }
+
+  .m-sub {
+    margin-top: 0.45rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    color: #c8ad72;
+  }
+
+  .m-motto {
+    margin: 0.85rem auto 0;
+    max-width: 24em;
+    font-size: 0.84rem;
+    line-height: 1.75;
+    letter-spacing: 0.08em;
+    color: #d6c8a8;
+    text-wrap: balance;
+  }
+
+  .m-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.2rem 0 1.05rem;
+  }
+
+  .m-divider span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(240, 213, 159, 0.32), transparent);
+  }
+
+  .m-divider i {
+    font-style: normal;
+    font-size: 0.72rem;
+    letter-spacing: 0.38em;
+    text-indent: 0.38em;
+    color: #b79652;
+    white-space: nowrap;
+  }
+
+  .m-branches {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .m-branch {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.92rem 1rem;
+    border: 1px solid rgba(240, 213, 159, 0.24);
+    border-left: 2px solid rgba(246, 217, 138, 0.68);
+    border-radius: 4px;
+    background: linear-gradient(135deg, #16100a 0%, #0d0906 100%);
+    color: #f4e6c4;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.14s ease-out, border-color 0.14s ease-out;
+  }
+
+  .m-branch:active {
+    transform: scale(0.985);
+    border-color: rgba(246, 217, 138, 0.75);
+    background: #1c140c;
+  }
+
+  .m-branch-glyph {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(240, 213, 159, 0.36);
+    border-radius: 4px;
+    background: rgba(240, 213, 159, 0.06);
+    color: #f4d88c;
+    font-size: 1.32rem;
+    line-height: 1;
+  }
+
+  .m-branch-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.24rem;
+  }
+
+  .m-branch-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .m-branch-name {
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #fae8b8;
+  }
+
+  .m-branch-num {
+    font-size: 0.68rem;
+    color: #9e8145;
+    letter-spacing: 0.1em;
+  }
+
+  .m-branch-brief {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #c9ba9a;
+    letter-spacing: 0.04em;
+  }
+
+  .m-branch-arrow {
+    flex: none;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: #b79652;
+    padding-left: 0.15rem;
+  }
+
+  .m-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+    margin-top: 1.05rem;
+  }
+
+  .m-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid rgba(240, 213, 159, 0.26);
+    border-radius: 4px;
+    background: #120d08;
+    color: #e9d4a0;
+    font-size: 0.86rem;
+    letter-spacing: 0.22em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.14s ease-out, border-color 0.14s ease-out;
+  }
+
+  .m-action:active {
+    transform: scale(0.98);
+    border-color: rgba(246, 217, 138, 0.65);
+  }
+
+  /* 移动 UA / 手机 QQ 微信内置浏览器兜底（即使视口上报宽于 768px 也切到轻量移动首页） */
+  :global(html.is-mobile) .stage,
+  :global(html.is-mobile) .veil {
+    display: none !important;
+  }
+  :global(html.is-mobile) body {
+    background: #080604;
+  }
+  :global(html.is-mobile) main {
+    padding-bottom: 0;
+  }
+  :global(html.is-mobile) .m-home {
+    display: block;
+  }
+  :global(html.is-mobile) .foot {
+    width: min(100% - 2rem, 32rem);
+    margin-top: 1.8rem;
+    background: transparent;
+    letter-spacing: 0.24em;
+  }
+  :global(html.is-mobile) .foot-desc {
+    text-align: left;
+    line-height: 1.85;
   }
 
   @media (max-width: 900px) {
@@ -723,7 +960,7 @@ const branches = [
     .array-layer { width: min(185%, 1120px); opacity: 1; }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 768px), (hover: none) and (pointer: coarse) and (max-width: 1024px) {
     /* 移动端彻底关闭桌面树+法阵舞台及全屏 veil 遮罩，零重图零滤镜零 GPU 负担 */
     .stage,
     .veil {
@@ -740,208 +977,6 @@ const branches = [
 
     .m-home {
       display: block;
-      width: min(100% - 2rem, 32rem);
-      margin-inline: auto;
-      padding: 1.75rem 0 1.25rem;
-    }
-
-    .m-hero {
-      text-align: center;
-      padding: 0.4rem 0 1.35rem;
-    }
-
-    .m-crest {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.9rem;
-      margin-bottom: 1.05rem;
-    }
-
-    .m-crest-line {
-      flex: 1;
-      max-width: 4.5rem;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(240, 213, 159, 0.55), transparent);
-    }
-
-    .m-seal {
-      display: grid;
-      place-items: center;
-      width: 52px;
-      height: 52px;
-      padding: 6px;
-      border: 1px solid rgba(240, 213, 159, 0.48);
-      border-radius: 6px;
-      background: linear-gradient(180deg, #1b130b 0%, #0d0905 100%);
-      box-shadow: inset 0 0 0 1px rgba(248, 220, 160, 0.14);
-      overflow: hidden;
-    }
-
-    .m-seal img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .m-title {
-      font-size: clamp(1.95rem, 8vw, 2.45rem);
-      font-weight: 600;
-      letter-spacing: 0.34em;
-      text-indent: 0.34em;
-      line-height: 1.25;
-      color: #f6e0a2;
-    }
-
-    .m-sub {
-      margin-top: 0.45rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.3em;
-      text-indent: 0.3em;
-      color: #c8ad72;
-    }
-
-    .m-motto {
-      margin: 0.85rem auto 0;
-      max-width: 24em;
-      font-size: 0.84rem;
-      line-height: 1.75;
-      letter-spacing: 0.08em;
-      color: #d6c8a8;
-      text-wrap: balance;
-    }
-
-    .m-divider {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin: 0.2rem 0 1.05rem;
-    }
-
-    .m-divider span {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(240, 213, 159, 0.32), transparent);
-    }
-
-    .m-divider i {
-      font-style: normal;
-      font-size: 0.72rem;
-      letter-spacing: 0.38em;
-      text-indent: 0.38em;
-      color: #b79652;
-      white-space: nowrap;
-    }
-
-    .m-branches {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .m-branch {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      padding: 0.92rem 1rem;
-      border: 1px solid rgba(240, 213, 159, 0.24);
-      border-left: 2px solid rgba(246, 217, 138, 0.68);
-      border-radius: 4px;
-      background: linear-gradient(135deg, #16100a 0%, #0d0906 100%);
-      color: #f4e6c4;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 0.14s ease-out, border-color 0.14s ease-out;
-    }
-
-    .m-branch:active {
-      transform: scale(0.985);
-      border-color: rgba(246, 217, 138, 0.75);
-      background: #1c140c;
-    }
-
-    .m-branch-glyph {
-      flex: none;
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      border: 1px solid rgba(240, 213, 159, 0.36);
-      border-radius: 4px;
-      background: rgba(240, 213, 159, 0.06);
-      color: #f4d88c;
-      font-size: 1.32rem;
-      line-height: 1;
-    }
-
-    .m-branch-body {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.24rem;
-    }
-
-    .m-branch-head {
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
-    }
-
-    .m-branch-name {
-      font-size: 1.08rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      color: #fae8b8;
-    }
-
-    .m-branch-num {
-      font-size: 0.68rem;
-      color: #9e8145;
-      letter-spacing: 0.1em;
-    }
-
-    .m-branch-brief {
-      font-size: 0.78rem;
-      line-height: 1.5;
-      color: #c9ba9a;
-      letter-spacing: 0.04em;
-    }
-
-    .m-branch-arrow {
-      flex: none;
-      font-size: 1.35rem;
-      line-height: 1;
-      color: #b79652;
-      padding-left: 0.15rem;
-    }
-
-    .m-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.7rem;
-      margin-top: 1.05rem;
-    }
-
-    .m-action {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 0.6rem 0.9rem;
-      border: 1px solid rgba(240, 213, 159, 0.26);
-      border-radius: 4px;
-      background: #120d08;
-      color: #e9d4a0;
-      font-size: 0.86rem;
-      letter-spacing: 0.22em;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 0.14s ease-out, border-color 0.14s ease-out;
-    }
-
-    .m-action:active {
-      transform: scale(0.98);
-      border-color: rgba(246, 217, 138, 0.65);
     }
 
     .foot {
