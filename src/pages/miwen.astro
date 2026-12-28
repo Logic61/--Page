@@ -589,6 +589,13 @@ const warningEn = 'In the course of writing, these articles drew considerable in
      Mobile collapse
      ============================================================ */
 
+  @media (max-width: 768px) {
+    .miwen-scene { transform: translateZ(0); }
+    .miwen-grain { mix-blend-mode: normal; opacity: 0.25; }
+    .miwen-mark,
+    .miwen-title { animation: none; }
+  }
+
   @media (max-width: 720px) {
     .miwen-hero { padding: 2.2rem 0 3rem; }
     .miwen-hero-wrap {

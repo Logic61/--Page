@@ -581,6 +581,13 @@ const countOf = (id) => items.filter((m) => m.zh.category === id).length;
      Mobile collapse
      ============================================================ */
 
+  @media (max-width: 768px) {
+    .changshi-pattern { transform: translateZ(0); }
+    .changshi-grain { mix-blend-mode: normal; opacity: 0.25; }
+    .changshi-mark,
+    .changshi-title { animation: none; }
+  }
+
   @media (max-width: 720px) {
     .changshi-hero { padding: 2.2rem 0 2.5rem; }
     .changshi-hero-wrap {

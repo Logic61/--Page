@@ -538,6 +538,21 @@ main.ink-gold::before {
   background-repeat: no-repeat;
   background-position: 50% 50%;
   background-size: cover;
+  transform: translateZ(0);
+}
+
+/* 移动端性能保护：关闭持续触发 CPU 重绘的文字背景位移动画，缩短入场过渡让滚动更跟手 */
+@media (max-width: 768px) {
+  main.ink-gold .page-intro h1,
+  main.ink-gold .hero-title,
+  main.ink-gold h1.section-title {
+    animation: none;
+    text-shadow: none;
+  }
+  .js .reveal {
+    transform: translateY(14px);
+    transition: opacity 0.45s var(--ease-soft), transform 0.45s var(--ease-soft);
+  }
 }
 
 /* ---------- page intro (sub-pages) ---------- */

@@ -163,6 +163,7 @@ const isHere = (href: string) => {
     background-size: cover;
     background-position: var(--branch-bg-pos);
     background-repeat: no-repeat;
+    transform: translateZ(0);
   }
 
   .branch-scrim {
@@ -286,6 +287,14 @@ const isHere = (href: string) => {
   main {
     position: relative;
     z-index: 1;
+  }
+
+  @media (max-width: 768px) {
+    .branch-nav {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: linear-gradient(180deg, rgba(4, 6, 9, 0.96) 0%, rgba(4, 6, 9, 0.84) 75%, rgba(4, 6, 9, 0) 100%);
+    }
   }
 
   @media (max-width: 640px) {

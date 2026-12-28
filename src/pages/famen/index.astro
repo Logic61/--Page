@@ -619,6 +619,13 @@ const doors = [
     .door { min-height: 0; }
   }
 
+  @media (max-width: 768px) {
+    .famen-pattern { transform: translateZ(0); }
+    .famen-grain { mix-blend-mode: normal; opacity: 0.25; }
+    .famen-mark,
+    .famen-title { animation: none; }
+  }
+
   @media (max-width: 720px) {
     .famen-hero { padding: 2.2rem 0 2.5rem; }
     .famen-hero-wrap {

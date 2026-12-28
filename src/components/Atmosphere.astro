@@ -12,22 +12,25 @@ const density = 110;
 </div>
 
 <script>
-  const els = document.querySelectorAll('.stars');
-  els.forEach((el) => {
-    const n = Number(el.dataset.n) || 110;
-    let html = '';
-    for (let i = 0; i < n; i++) {
-      const x = Math.random() * 100;
-      const y = Math.random() * 100;
-      const s = Math.random() * 1.6 + 0.4;
-      const tw = (Math.random() * 4 + 3).toFixed(2);
-      const delay = (Math.random() * 6).toFixed(2);
-      const warm = Math.random() > 0.86;
-      const color = warm ? 'rgba(212,184,119,0.8)' : 'rgba(220,226,232,0.7)';
-      html += `<i style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${s.toFixed(2)}px;height:${s.toFixed(2)}px;background:${color};animation-duration:${tw}s;animation-delay:${delay}s"></i>`;
-    }
-    el.innerHTML = html;
-  });
+  // 移动端与减弱动态偏好下跳过 110 个闪烁星点节点，避免低端浏览器主线程与合成层卡顿
+  if (!window.matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce)').matches) {
+    const els = document.querySelectorAll('.stars');
+    els.forEach((el) => {
+      const n = Number(el.dataset.n) || 110;
+      let html = '';
+      for (let i = 0; i < n; i++) {
+        const x = Math.random() * 100;
+        const y = Math.random() * 100;
+        const s = Math.random() * 1.6 + 0.4;
+        const tw = (Math.random() * 4 + 3).toFixed(2);
+        const delay = (Math.random() * 6).toFixed(2);
+        const warm = Math.random() > 0.86;
+        const color = warm ? 'rgba(212,184,119,0.8)' : 'rgba(220,226,232,0.7)';
+        html += `<i style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${s.toFixed(2)}px;height:${s.toFixed(2)}px;background:${color};animation-duration:${tw}s;animation-delay:${delay}s"></i>`;
+      }
+      el.innerHTML = html;
+    });
+  }
 </script>
 
 <style>
@@ -132,5 +135,13 @@ const density = 110;
 
   html[data-theme='light'] .ink-glow {
     opacity: 0.6;
+  }
+
+  /* 移动端关闭大尺寸 blur(50px) 雾团与星点动画，保留静态玄墨渐变，显著降低低端机 GPU/显存占用 */
+  @media (max-width: 768px) {
+    .mist,
+    .stars {
+      display: none;
+    }
   }
 </style>

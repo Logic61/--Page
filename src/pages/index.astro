@@ -19,12 +19,60 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // 坐标由 Python 在原图上扫描深色矩形 plaque 区域得到（dark connected regions
 // with width/height ratio ≥ 1.5），避开了上方的圆形徽章。
 const branches = [
-  { name: '法门', en: 'Paths', route: '/famen', x: 19.40, y: 42.85, w: 22, h: 7 },
+  {
+    name: '法门',
+    en: 'Paths',
+    glyph: '法',
+    num: '一',
+    brief: '五脉传授 · 古往今来之体系',
+    briefEn: 'Five transmitted paths & systems of the ages',
+    route: '/famen',
+    x: 19.40,
+    y: 42.85,
+    w: 22,
+    h: 7,
+  },
   // 注意：热点必须直连终址。旧路径（/zhoufa/zhishi、/zhoufa/wenzhang 等）是
   // 静态托管上的 meta refresh 跳转桩，点进去会先闪一张空页再跳，多一个来回。
-  { name: '修炼常识', en: 'Essentials', route: '/changshi', x: 80.82, y: 42.85, w: 22, h: 7 },
-  { name: '秘闻', en: 'Records', route: '/miwen', x: 19.33, y: 71.21, w: 22, h: 7 },
-  { name: '闲文', en: 'Essays', route: '/xianwen', x: 80.67, y: 71.21, w: 22, h: 7 },
+  {
+    name: '修炼常识',
+    en: 'Essentials',
+    glyph: '常',
+    num: '二',
+    brief: '修炼基础 · 师承境界 · 养生问答',
+    briefEn: 'Basics, lineage, realms & practice Q&A',
+    route: '/changshi',
+    x: 80.82,
+    y: 42.85,
+    w: 22,
+    h: 7,
+  },
+  {
+    name: '秘闻',
+    en: 'Records',
+    glyph: '秘',
+    num: '三',
+    brief: '《神机秘闻》十一篇 · 辨神道法界',
+    briefEn: 'Eleven revelations on spirits & dharma-realms',
+    route: '/miwen',
+    x: 19.33,
+    y: 71.21,
+    w: 22,
+    h: 7,
+  },
+  {
+    name: '闲文',
+    en: 'Essays',
+    glyph: '闲',
+    num: '四',
+    brief: '巫祝脉络 · 求道杂谈 · 闲言散语',
+    briefEn: 'Wu-Zhu lineage & miscellaneous essays',
+    route: '/xianwen',
+    x: 80.67,
+    y: 71.21,
+    w: 22,
+    h: 7,
+  },
 ];
 ---
 
@@ -34,9 +82,9 @@ const branches = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    {/* 树贴图是首屏最大资源（约 1MB）：head 里预载，与 HTML 解析并行下载；
-        带 crossorigin 会另起一个请求破坏复用，故不加 */}
-    <link rel="preload" as="image" href={`${base}/分支图-final-gold.png`} fetchpriority="high" />
+    {/* 树贴图是首屏最大资源（约 1MB）：仅桌面端预载（>=769px），
+        移动端走独立轻量首页，不下载 1MB 大图与 2000+ SVG 法阵节点 */}
+    <link rel="preload" as="image" href={`${base}/分支图-final-gold.png`} media="(min-width: 769px)" fetchpriority="high" />
     {/* 首页是独立文档（不走 Base 布局），SEO head 由 SeoHead 组件统一提供 */}
     <SeoHead
       title="太易之音 · 法脉总览 · 上古祝门"
@@ -65,7 +113,58 @@ const branches = [
       {/* 品牌曾以可见 h1 压在自绘头栏里，换成 GoldNav 后品牌由顶栏印·名校徽承担，
           主标题语义仍保留（隐藏），读屏与搜索引擎不失 h1 */}
       <h1 class="sr-only"><span class="zl-zh">太易之音 · 上古祝门</span><span class="zl-en">Taiyi Zhi Yin · Ancient Zhumen</span></h1>
-      <!-- 舞台：主体图在底层，法阵压在其上，圆环盖过图面左右展开 -->
+
+      {/* ============ 移动端独立首页（<=768px）：零滤镜、零重图、零 SVG 法阵，低端机秒开 ============ */}
+      <section class="m-home" aria-label="法脉总览" data-en-aria="Lineage Overview">
+        <header class="m-hero">
+          <div class="m-crest" aria-hidden="true">
+            <span class="m-crest-line"></span>
+            <span class="m-seal">
+              <img src={`${base}/祝字-gold.png`} alt="" width="155" height="153" loading="eager" decoding="async" />
+            </span>
+            <span class="m-crest-line"></span>
+          </div>
+          <p class="m-title kai"><span class="zl-zh">太易之音</span><span class="zl-en">Taiyi Zhi Yin</span></p>
+          <p class="m-sub kai"><span class="zl-zh">上古祝门 · 法脉总览</span><span class="zl-en">Ancient Zhumen · Lineage Overview</span></p>
+          <p class="m-motto">
+            <span class="zl-zh">祝，音也 · 以诵祝通窍开脉，诸枝同源</span>
+            <span class="zl-en">Zhu is invocation · Opening apertures by chant, one root and four branches</span>
+          </p>
+        </header>
+
+        <div class="m-divider" aria-hidden="true">
+          <span></span>
+          <i class="kai"><span class="zl-zh">一 树 四 枝</span><span class="zl-en">Four Branches</span></i>
+          <span></span>
+        </div>
+
+        <nav class="m-branches" aria-label="四脉入口" data-en-aria="Four branches">
+          {branches.map((b) => (
+            <a class="m-branch" href={`${base}${b.route}`}>
+              <span class="m-branch-glyph zhuan" aria-hidden="true">{b.glyph}</span>
+              <span class="m-branch-body">
+                <span class="m-branch-head">
+                  <b class="m-branch-name kai"><span class="zl-zh">{b.name}</span><span class="zl-en">{b.en}</span></b>
+                  <span class="m-branch-num zhuan" aria-hidden="true">{b.num}</span>
+                </span>
+                <span class="m-branch-brief"><span class="zl-zh">{b.brief}</span><span class="zl-en">{b.briefEn}</span></span>
+              </span>
+              <span class="m-branch-arrow" aria-hidden="true">›</span>
+            </a>
+          ))}
+        </nav>
+
+        <div class="m-actions">
+          <button class="m-action kai" type="button" id="mSearchBtn">
+            <span class="zl-zh">站内搜索</span><span class="zl-en">Search Site</span>
+          </button>
+          <a class="m-action kai" href={`${base}/lianxi`}>
+            <span class="zl-zh">联系我们</span><span class="zl-en">Contact Us</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 桌面端舞台（>=769px）：主体图在底层，法阵压在其上，圆环盖过图面左右展开 -->
       <div class="stage">
         <!-- 法阵 → 树融合层：金线由外向内消隐（不到海报边缘即化入黑），金尘粒子弥散在树与法阵之间 -->
         <svg class="vein-lines" viewBox="-700 -700 1400 1400" aria-hidden="true">
@@ -178,15 +277,16 @@ const branches = [
         </svg>
 
         <div class="map-frame">
-          <!-- 法阵：完整显示，位于树的下层（z0 < z1），保持鎏金亮度不压暗 -->
-          <div class="array-layer" aria-hidden="true">
+          <!-- 法阵：仅在桌面端（>=769px）挂载，移动端保留在 template 内不被解析、不发 17 张雷纹图请求 -->
+          <div class="array-layer" id="desktopArrayHost" aria-hidden="true"></div>
+          <template id="desktopArrayTpl">
             <NineStarArray structureDim={0} />
-          </div>
-          <!-- 树贴图（真 alpha 版）：树体遮挡阵纹，四处节点圆盘镂空透阵。
-               PNG 源色为 #fce18c 等比缩放后的金梯度，与 .a-rune 源色同 → 叠同 filter 后像素级一致。
-               width/height 不可删：PNG 头到达前浏览器靠它预留 1366×2049 占位，
-               否则 .map-frame 塌缩为 0——法阵/热区/访客星图会整块叠到页首（CLS 0.87 的根因） -->
-          <img class="map-img" src={`${base}/分支图-final-gold.png`} width="1366" height="2049" alt="太易之音分支图：法门、修炼常识、秘闻、闲文" loading="eager" fetchpriority="high" />
+          </template>
+          <!-- 树贴图（真 alpha 版）：用 picture 拦截移动端下载 1MB 大图，桌面端完全不变 -->
+          <picture>
+            <source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+            <img class="map-img" src={`${base}/分支图-final-gold.png`} width="1366" height="2049" alt="太易之音分支图：法门、修炼常识、秘闻、闲文" loading="eager" fetchpriority="high" />
+          </picture>
           {branches.map((b) => (
             <a
               class="map-hotspot"
@@ -202,17 +302,45 @@ const branches = [
                   aria-label + 页脚 nav 三处覆盖，不在这里放可见文本。 */}
               <span class="hotspot-ring" aria-hidden="true"></span>
               {b.name === '法门' && (
-                <img
-                  class="hotspot-rune"
-                  src={`${base}/leiwen/17-gold.png`}
-                  alt=""
-                  aria-hidden="true"
-                />
+                <picture>
+                  <source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+                  <img
+                    class="hotspot-rune"
+                    src={`${base}/leiwen/17-gold.png`}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                  />
+                </picture>
               )}
             </a>
           ))}
         </div>
       </div>
+      <script is:inline>
+        (function () {
+          // 仅桌面端（>=769px）挂载九星芒法阵，移动端完全跳过 2000+ SVG 节点与 17 张雷纹图
+          var mq = window.matchMedia('(min-width: 769px)');
+          function mountArray() {
+            var host = document.getElementById('desktopArrayHost');
+            var tpl = document.getElementById('desktopArrayTpl');
+            if (!host || !tpl || host.childElementCount > 0) return;
+            host.appendChild(tpl.content.cloneNode(true));
+          }
+          if (mq.matches) mountArray();
+          if (mq.addEventListener) mq.addEventListener('change', function (e) { if (e.matches) mountArray(); });
+          else if (mq.addListener) mq.addListener(function (e) { if (e.matches) mountArray(); });
+
+          // 移动端快捷搜索按钮复用顶栏 #searchToggle
+          var mBtn = document.getElementById('mSearchBtn');
+          if (mBtn) {
+            mBtn.addEventListener('click', function () {
+              var t = document.getElementById('searchToggle');
+              if (t) t.click();
+            });
+          }
+        })();
+      </script>
     </main>
 
     {/* 搜索浮层：z-index 80 压在 GoldNav（70）之上，含 #searchToggle 绑定与 Ctrl+K 快捷键 */}
@@ -250,6 +378,8 @@ const branches = [
       // 占住主线程会误判低帧率，导致法阵一进页就被冻住不转。
       (function () {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        // 移动端使用轻量独立首页，不渲染法阵，无需跑 3 秒 rAF 帧率采样
+        if (window.matchMedia('(max-width: 768px)').matches) return;
         function measure() {
           var frames = 0, start = performance.now(), sum = 0, last = start;
           function tick(t) {
@@ -583,31 +713,248 @@ const branches = [
     text-justify: inter-ideograph;
   }
 
+  /* ---- 移动端独立首页（<=768px 显示，桌面端隐藏） ---- */
+  .m-home {
+    display: none;
+  }
+
   @media (max-width: 900px) {
     .map-frame { width: min(100% - 1.5rem, 82vw); }
     .array-layer { width: min(185%, 1120px); opacity: 1; }
   }
 
-  @media (max-width: 640px) {
-    .map-frame { width: min(100%, 80vh); }
-    /* 移动端法阵：只比树略大（约 1.08× 树宽），不再 285% 撑满 */
-    .array-layer { width: 86.4vh; opacity: 1; top: 50%; }
-    /* 移动端资源紧张：法阵直接静态（停止所有旋转/光晕/脉冲/呼吸动画，节省 GPU 资源）
-       用 :global() 跨组件选择器，确保 .a-rotate-* 等子组件内类被命中 */
-    :global(.array-bg .a-rotate-cw),
-    :global(.array-bg .a-rotate-ccw),
-    :global(.array-bg .a-sheen),
-    :global(.array-bg .a-sheen2),
-    :global(.root-weave),
-    :global(.map-hotspot .hotspot-ring) { animation: none !important; }
-    :global(.array-bg .a-rotate-cw),
-    :global(.array-bg .a-rotate-ccw) { transform: none !important; }
-    /* 移动端彻底静态：也禁用首屏动画 + 根脉脉冲 + 牌匾呼吸 + 法阵所在容器的 transform 动画 */
-    :global(.array-bg .a-bright),
-    :global(.array-bg .a-faint),
-    :global(.array-bg .a-track) circle,
-    :global(.array-bg .a-ring) { animation: none !important; }
-    /* 保留首屏入场动画（淡入等），禁用长周期循环 */
+  @media (max-width: 768px) {
+    /* 移动端彻底关闭桌面树+法阵舞台及全屏 veil 遮罩，零重图零滤镜零 GPU 负担 */
+    .stage,
+    .veil {
+      display: none !important;
+    }
+
+    body {
+      background: #080604;
+    }
+
+    main {
+      padding-bottom: 0;
+    }
+
+    .m-home {
+      display: block;
+      width: min(100% - 2rem, 32rem);
+      margin-inline: auto;
+      padding: 1.75rem 0 1.25rem;
+    }
+
+    .m-hero {
+      text-align: center;
+      padding: 0.4rem 0 1.35rem;
+    }
+
+    .m-crest {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-bottom: 1.05rem;
+    }
+
+    .m-crest-line {
+      flex: 1;
+      max-width: 4.5rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(240, 213, 159, 0.55), transparent);
+    }
+
+    .m-seal {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      padding: 6px;
+      border: 1px solid rgba(240, 213, 159, 0.48);
+      border-radius: 6px;
+      background: linear-gradient(180deg, #1b130b 0%, #0d0905 100%);
+      box-shadow: inset 0 0 0 1px rgba(248, 220, 160, 0.14);
+      overflow: hidden;
+    }
+
+    .m-seal img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .m-title {
+      font-size: clamp(1.95rem, 8vw, 2.45rem);
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      line-height: 1.25;
+      color: #f6e0a2;
+    }
+
+    .m-sub {
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-indent: 0.3em;
+      color: #c8ad72;
+    }
+
+    .m-motto {
+      margin: 0.85rem auto 0;
+      max-width: 24em;
+      font-size: 0.84rem;
+      line-height: 1.75;
+      letter-spacing: 0.08em;
+      color: #d6c8a8;
+      text-wrap: balance;
+    }
+
+    .m-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.2rem 0 1.05rem;
+    }
+
+    .m-divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(240, 213, 159, 0.32), transparent);
+    }
+
+    .m-divider i {
+      font-style: normal;
+      font-size: 0.72rem;
+      letter-spacing: 0.38em;
+      text-indent: 0.38em;
+      color: #b79652;
+      white-space: nowrap;
+    }
+
+    .m-branches {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .m-branch {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.92rem 1rem;
+      border: 1px solid rgba(240, 213, 159, 0.24);
+      border-left: 2px solid rgba(246, 217, 138, 0.68);
+      border-radius: 4px;
+      background: linear-gradient(135deg, #16100a 0%, #0d0906 100%);
+      color: #f4e6c4;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.14s ease-out, border-color 0.14s ease-out;
+    }
+
+    .m-branch:active {
+      transform: scale(0.985);
+      border-color: rgba(246, 217, 138, 0.75);
+      background: #1c140c;
+    }
+
+    .m-branch-glyph {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(240, 213, 159, 0.36);
+      border-radius: 4px;
+      background: rgba(240, 213, 159, 0.06);
+      color: #f4d88c;
+      font-size: 1.32rem;
+      line-height: 1;
+    }
+
+    .m-branch-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+    }
+
+    .m-branch-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .m-branch-name {
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: #fae8b8;
+    }
+
+    .m-branch-num {
+      font-size: 0.68rem;
+      color: #9e8145;
+      letter-spacing: 0.1em;
+    }
+
+    .m-branch-brief {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #c9ba9a;
+      letter-spacing: 0.04em;
+    }
+
+    .m-branch-arrow {
+      flex: none;
+      font-size: 1.35rem;
+      line-height: 1;
+      color: #b79652;
+      padding-left: 0.15rem;
+    }
+
+    .m-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      margin-top: 1.05rem;
+    }
+
+    .m-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid rgba(240, 213, 159, 0.26);
+      border-radius: 4px;
+      background: #120d08;
+      color: #e9d4a0;
+      font-size: 0.86rem;
+      letter-spacing: 0.22em;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.14s ease-out, border-color 0.14s ease-out;
+    }
+
+    .m-action:active {
+      transform: scale(0.98);
+      border-color: rgba(246, 217, 138, 0.65);
+    }
+
+    .foot {
+      width: min(100% - 2rem, 32rem);
+      margin-top: 1.8rem;
+      background: transparent;
+      letter-spacing: 0.24em;
+    }
+
+    .foot-desc {
+      text-align: left;
+      line-height: 1.85;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

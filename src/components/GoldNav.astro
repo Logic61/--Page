@@ -837,6 +837,19 @@ const backLabelEn = Astro.props.backLabelEn ?? 'Back to All Paths';
     }
   }
 
+  @media (max-width: 768px) {
+    /* 移动端关闭 sticky 顶栏的 backdrop-filter：低端浏览器每帧滚动都会触发全屏回读重绘 */
+    .gnav {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: linear-gradient(180deg, rgba(18, 12, 7, 0.97) 0%, rgba(9, 6, 3, 0.99) 100%);
+    }
+    .gnav-scrim {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+
   @media (max-width: 720px) {
     :global(html) {
       --gnav-h: 62px;

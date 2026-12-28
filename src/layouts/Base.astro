@@ -91,7 +91,7 @@ const isActive = (item: (typeof nav)[number]) =>
     </script>
   </head>
   <body>
-    <Atmosphere />
+    {!inkGold && <Atmosphere />}
 
     {goldNav && <GoldNav showSearch showTheme={!inkGold} />}
 

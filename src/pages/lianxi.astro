@@ -433,6 +433,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     }
   }
 
+  @media (max-width: 768px) {
+    .lx-scene { transform: translateZ(0); }
+    .lx-grain { mix-blend-mode: normal; opacity: 0.25; }
+    .lx-mark,
+    .lx-title { animation: none; }
+  }
+
   @media (max-width: 640px) {
     .lx-hero { padding: 2.2rem 0 1.8rem; }
   }
