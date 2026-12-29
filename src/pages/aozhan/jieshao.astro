@@ -39,7 +39,7 @@ const description =
       </div>
     </header>
 
-    <ContactQr />
+    <div class="wrap ys-qr-wrap"><ContactQr /></div>
 
     <nav class="ys-jump wrap" aria-label="养生分类" data-en-aria="Nourishing-life categories">
       {
@@ -293,9 +293,39 @@ const description =
     line-height: 2;
   }
 
+  .ys-qr-wrap :global(.cqr) {
+    width: 100%;
+    max-width: 50rem;
+    margin-inline: 0;
+  }
+
   :global(body.branch-page .branch-scrim) {
     background:
-      linear-gradient(180deg, rgba(4, 6, 9, 0.5) 0%, rgba(4, 6, 9, 0.46) 18%, rgba(4, 6, 9, 0.44) 42%, rgba(4, 6, 9, 0.56) 74%, rgba(4, 6, 9, 0.76) 100%) !important;
+      linear-gradient(180deg, rgba(4, 6, 9, 0.46) 0%, rgba(4, 6, 9, 0.4) 40%, rgba(4, 6, 9, 0.54) 100%) !important;
+  }
+
+  @media (min-width: 1024px) {
+    :global(html:not(.is-mobile) body.branch-page .branch-scene) {
+      background-size: 100% auto !important;
+      background-position: center top !important;
+      background-repeat: no-repeat !important;
+      background-color: #0f0b06;
+    }
+    :global(body.branch-page .branch-scrim) {
+      background:
+        linear-gradient(90deg, rgba(4, 6, 9, 0.5) 0%, rgba(4, 6, 9, 0.32) 52%, rgba(4, 6, 9, 0.06) 100%) !important;
+    }
+  }
+
+  @media (min-width: 1180px) {
+    .ys-hero.wrap,
+    .ys-jump.wrap,
+    .ys-body.wrap,
+    .ys-qr-wrap.wrap {
+      width: min(54rem, calc(100% - 30rem));
+      margin-left: clamp(2rem, 5vw, 6rem);
+      margin-right: auto;
+    }
   }
 
   :global(html.is-mobile) .ys-card {
