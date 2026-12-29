@@ -50,6 +50,7 @@ const num = nums[order - 1] || String(order);
 
 // 每篇可自带整页背景（frontmatter：bg / bgPos / bgDim），缺省沿用「金树灵光」
 const bg = mod.frontmatter.bg || '/bg/jinshu-lingguang.webp';
+const bgMobile = bg.includes('/bg/') && bg.endsWith('.webp') ? bg.replace('/bg/', '/bg/mobile/') : bg;
 const bgPos = mod.frontmatter.bgPos || '50% 50%';
 const bgDim = Number(mod.frontmatter.bgDim || 0);
 ---
@@ -64,7 +65,7 @@ const bgDim = Number(mod.frontmatter.bgDim || 0);
     <div
       class="post-bg"
       aria-hidden="true"
-      style={`background-image:url('${base}${bg}');background-position:${bgPos}`}
+      style={`--bg-d:url('${base}${bg}');--bg-m:url('${base}${bgMobile}');background-position:${bgPos}`}
     ></div>
     <div class="post-scrim" aria-hidden="true"></div>
     {bgDim > 0 && <div class="post-dim" style={`--dim:${bgDim}`} aria-hidden="true"></div>}
@@ -191,6 +192,7 @@ const bgDim = Number(mod.frontmatter.bgDim || 0);
     inset: 0;
     z-index: 0;
     pointer-events: none;
+    background-image: var(--bg-d);
     background-repeat: no-repeat;
     background-position: 50% 50%;
     background-size: cover;
@@ -562,6 +564,32 @@ const bgDim = Number(mod.frontmatter.bgDim || 0);
         rgba(10, 6, 4, 0.78) 100%);
     }
 
+  }
+
+  :global(html.is-mobile) .post-bg {
+    background-image: var(--bg-m);
+    transform: translateZ(0);
+  }
+  :global(html.is-mobile) .post-grain {
+    mix-blend-mode: normal;
+    opacity: 0.22;
+  }
+  :global(html.is-mobile) .post-head h1 {
+    animation: none;
+  }
+
+  @media (max-width: 768px) {
+    .post-bg {
+      background-image: var(--bg-m);
+      transform: translateZ(0);
+    }
+    .post-grain {
+      mix-blend-mode: normal;
+      opacity: 0.22;
+    }
+    .post-head h1 {
+      animation: none;
+    }
   }
 
   @media (max-width: 720px) {

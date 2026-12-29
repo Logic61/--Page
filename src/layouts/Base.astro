@@ -72,6 +72,14 @@ const isActive = (item: (typeof nav)[number]) =>
         var r = document.documentElement;
         if (l === 'en') { r.setAttribute('data-lang', 'en'); r.lang = 'en'; }
         else r.setAttribute('data-lang', 'zh');
+        // 全站移动端兜底标记：供 QQ/微信 WebView 异常视口下与 @media (max-width:768px) 同步启用轻量降级
+        var ua = navigator.userAgent || '';
+        if (
+          /Android|iPhone|iPod|Mobile|MQQBrowser|QQ\/|MicroMessenger/i.test(ua) ||
+          (window.matchMedia && window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse) and (max-width: 1024px)').matches)
+        ) {
+          r.classList.add('is-mobile');
+        }
       })();
     </script>
     <script>
@@ -91,7 +99,7 @@ const isActive = (item: (typeof nav)[number]) =>
     </script>
   </head>
   <body>
-    {!inkGold && <Atmosphere />}
+    {!inkGold && !hideNav && <Atmosphere />}
 
     {goldNav && <GoldNav showSearch showTheme={!inkGold} />}
 
@@ -146,7 +154,7 @@ const isActive = (item: (typeof nav)[number]) =>
     <main
       id="top"
       class:list={{ 'nav-gold': goldNav, 'ink-gold': inkGold }}
-      style={inkGold ? `--ink-gold-bg:url('${base}/bg/zhoufa-xingpan.webp')` : undefined}
+      style={inkGold ? `--ink-gold-bg:url('${base}/bg/zhoufa-xingpan.webp');--ink-gold-bg-m:url('${base}/bg/mobile/zhoufa-xingpan.webp')` : undefined}
     >
       <slot />
     </main>

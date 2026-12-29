@@ -135,7 +135,7 @@ const gates: Gate[] = [
     <div
       class="famen-pattern"
       aria-hidden="true"
-      style={`background-image:url('${base}/bg/shanhe-gold.webp')`}
+      style={`--bg-d:url('${base}/bg/shanhe-gold.webp');--bg-m:url('${base}/bg/mobile/shanhe-gold.webp')`}
     ></div>
 
     {/* 顶部栏：玄金令牌，六个板块（首页 / 法门 / 秘闻 / 修炼常识 / 闲文 / 联系我们），右侧带全局搜索（Ctrl+K） */}
@@ -259,6 +259,7 @@ const gates: Gate[] = [
     inset: 0;
     z-index: 0;
     pointer-events: none;
+    background-image: var(--bg-d);
     background-repeat: no-repeat;
     background-position: 50% 50%;
     background-size: cover;
@@ -539,6 +540,18 @@ const gates: Gate[] = [
   /* ============================================================
      Mobile / reduced motion
      ============================================================ */
+
+  :global(html.is-mobile) .famen-pattern { background-image: var(--bg-m); transform: translateZ(0); }
+  :global(html.is-mobile) .famen-grain { mix-blend-mode: normal; opacity: 0.25; }
+  :global(html.is-mobile) .famen-mark,
+  :global(html.is-mobile) .famen-title { animation: none; }
+
+  @media (max-width: 768px) {
+    .famen-pattern { background-image: var(--bg-m); transform: translateZ(0); }
+    .famen-grain { mix-blend-mode: normal; opacity: 0.25; }
+    .famen-mark,
+    .famen-title { animation: none; }
+  }
 
   @media (max-width: 720px) {
     .famen-hero { padding: 2.2rem 0 2.5rem; }

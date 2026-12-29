@@ -462,6 +462,15 @@ for (const p of PAGES) {
   index.push({ type: 'page', ...p, titleEn: '', snippetEn: '', categoryEn: '', ...extra });
 }
 writeFileSync(join(outData, 'search-index.json'), JSON.stringify(index, null, 2), 'utf8');
+// 同步输出压缩版到 public/，供 SearchOverlay 点击搜索时按需 fetch（不再内联进全站 60+ HTML）
+const outPublic = join(root, 'public');
+writeFileSync(join(outPublic, 'search-index.json'), JSON.stringify(index), 'utf8');
+// 同步输出修炼常识问答正文到 public/changshi-answers.json，供 /changshi 展开或搜索时按需加载
+const changshiAnswers = allItems.map((it, i) => {
+  const en = knowledgeEn.items[i];
+  return en ? [it.content, en.content] : [it.content];
+});
+writeFileSync(join(outPublic, 'changshi-answers.json'), JSON.stringify(changshiAnswers), 'utf8');
 
 console.log('条目: ' + allItems.length + '（基础 ' + itemsA.length + ' + 祝法 ' + itemsB.length + '） FAQ: ' + faqIds.length + ' 索引: ' + index.length);
 const counts = {};

@@ -13,7 +13,10 @@ const density = 110;
 
 <script>
   // 移动端与减弱动态偏好下跳过 110 个闪烁星点节点，避免低端浏览器主线程与合成层卡顿
-  if (!window.matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce)').matches) {
+  if (
+    !document.documentElement.classList.contains('is-mobile') &&
+    !window.matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce)').matches
+  ) {
     const els = document.querySelectorAll('.stars');
     els.forEach((el) => {
       const n = Number(el.dataset.n) || 110;
@@ -138,6 +141,10 @@ const density = 110;
   }
 
   /* 移动端关闭大尺寸 blur(50px) 雾团与星点动画，保留静态玄墨渐变，显著降低低端机 GPU/显存占用 */
+  :global(html.is-mobile) .mist,
+  :global(html.is-mobile) .stars {
+    display: none;
+  }
   @media (max-width: 768px) {
     .mist,
     .stars {

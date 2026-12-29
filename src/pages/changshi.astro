@@ -11,7 +11,9 @@ const cats = knowledge.categories;
 const catEn = knowledgeEn.categories;
 const faqSet = new Set(knowledge.faqIds);
 // 中英按数组下标严格对齐（中文源存在重复 id，不以 id 对齐）；未译条目回落中文
+// idx 与 public/changshi-answers.json 的数组下标一一对应，展开或搜索时再按需注入正文
 const items = knowledge.items.map((zh, i) => ({
+  idx: i,
   zh,
   en: knowledgeEn.items[i] as (typeof knowledgeEn.items)[number] | undefined,
 }));
@@ -31,7 +33,7 @@ const countOf = (id) => items.filter((m) => m.zh.category === id).length;
     <div
       class="changshi-pattern"
       aria-hidden="true"
-      style={`background-image:url('${base}/bg/shanhe-gold.webp')`}
+      style={`--bg-d:url('${base}/bg/shanhe-gold.webp');--bg-m:url('${base}/bg/mobile/shanhe-gold.webp')`}
     ></div>
 
     {/* 顶部栏：玄金令牌，六个板块（首页 / 法门 / 秘闻 / 修炼常识 / 闲文 / 联系我们），右侧带全局搜索（Ctrl+K） */}
@@ -102,14 +104,14 @@ const countOf = (id) => items.filter((m) => m.zh.category === id).length;
           </div>
         </div>
 
-        <div class="k-list" id="kList">
+        <div class="k-list" id="kList" data-tab="faq" data-answers-url={`${base}/changshi-answers.json`}>
           {
             groups.map((g) => (
               <div class="k-group" data-cat={g.id}>
                 <h3 class="k-group-title kai"><Zl zh={g.name} en={catEn[g.id]} /><span><Zl zh={`${g.items.length} 条`} en={`${g.items.length} items`} /></span></h3>
                 {
-                  g.items.map(({ zh: it, en }) => (
-                    <article class="k-item" id={'k-' + it.id} data-cat={it.category} data-faq={faqSet.has(it.id) ? '1' : '0'}>
+                  g.items.map(({ idx, zh: it, en }) => (
+                    <article class="k-item" id={'k-' + it.id} data-idx={idx} data-cat={it.category} data-faq={faqSet.has(it.id) ? '1' : '0'}>
                       <button class="k-q" type="button" aria-expanded="false" aria-controls={'k-a-' + it.id}>
                         <span class="k-q-body">
                           <b><Zl zh={it.title} en={en?.title} /></b>
@@ -117,27 +119,7 @@ const countOf = (id) => items.filter((m) => m.zh.category === id).length;
                         </span>
                         <span class="k-chevron" aria-hidden="true">＋</span>
                       </button>
-                      <div class="k-a" id={'k-a-' + it.id} hidden>
-                        {en ? (
-                          it.content.map((p, j) => {
-                            const ep = en.content[j] ?? p;
-                            const mz = p.match(/^【(.+?)】$/);
-                            const me = ep.match(/^【(.+?)】$/);
-                            return (
-                              <>
-                                {mz ? <p class="k-sub zl-zh"><b>{mz[1]}</b></p> : <p class="zl-zh">{p}</p>}
-                                {me ? <p class="k-sub zl-en"><b>{me[1]}</b></p> : <p class="zl-en">{ep}</p>}
-                              </>
-                            );
-                          })
-                        ) : (
-                          it.content.map((p) => {
-                            const m = p.match(/^【(.+?)】$/);
-                            if (m) return <p class="k-sub"><b>{m[1]}</b></p>;
-                            return <p>{p}</p>;
-                          })
-                        )}
-                      </div>
+                      <div class="k-a" id={'k-a-' + it.id} hidden></div>
                     </article>
                   ))
                 }
@@ -208,6 +190,7 @@ const countOf = (id) => items.filter((m) => m.zh.category === id).length;
     inset: 0;
     z-index: 0;
     pointer-events: none;
+    background-image: var(--bg-d);
     background-repeat: no-repeat;
     background-position: 50% 50%;
     background-size: cover;
@@ -506,7 +489,16 @@ const countOf = (id) => items.filter((m) => m.zh.category === id).length;
   }
   .k-group-title span { color: var(--gold); font-size: 0.78rem; letter-spacing: 0.22em; }
 
-  .k-item { border-bottom: 1px solid var(--gold-line); }
+  /* 默认 FAQ 视图在首帧即由 CSS 藏掉非 FAQ 条目与分组标题，避免 JS 跑完前整页抖动重排 */
+  .k-list[data-tab='faq'] .k-item[data-faq='0'],
+  .k-list[data-tab='faq'] .k-group-title { display: none; }
+  .k-list[data-tab='faq'] .k-group { margin-bottom: 0; }
+
+  .k-item {
+    border-bottom: 1px solid var(--gold-line);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 76px;
+  }
   .k-q {
     width: 100%;
     display: grid;
@@ -555,15 +547,15 @@ const countOf = (id) => items.filter((m) => m.zh.category === id).length;
   .k-q:hover .k-chevron { color: var(--gold-bright); }
 
   .k-a { padding: 0.2rem 1rem 1.2rem; }
-  .k-a p {
+  .k-a :global(p) {
     margin-top: 0.7rem;
     color: var(--bone-dim);
     font-size: 0.94rem;
     line-height: 2.1;
     text-indent: 2em;
   }
-  .k-a p.k-sub { text-indent: 0; margin-top: 1rem; }
-  .k-a p.k-sub b {
+  .k-a :global(p.k-sub) { text-indent: 0; margin-top: 1rem; }
+  .k-a :global(p.k-sub b) {
     color: var(--gold-bright);
     font-size: 0.92rem;
     letter-spacing: 0.14em;
@@ -581,8 +573,13 @@ const countOf = (id) => items.filter((m) => m.zh.category === id).length;
      Mobile collapse
      ============================================================ */
 
+  :global(html.is-mobile) .changshi-pattern { background-image: var(--bg-m); transform: translateZ(0); }
+  :global(html.is-mobile) .changshi-grain { mix-blend-mode: normal; opacity: 0.25; }
+  :global(html.is-mobile) .changshi-mark,
+  :global(html.is-mobile) .changshi-title { animation: none; }
+
   @media (max-width: 768px) {
-    .changshi-pattern { transform: translateZ(0); }
+    .changshi-pattern { background-image: var(--bg-m); transform: translateZ(0); }
     .changshi-grain { mix-blend-mode: normal; opacity: 0.25; }
     .changshi-mark,
     .changshi-title { animation: none; }
@@ -627,23 +624,99 @@ const countOf = (id) => items.filter((m) => m.zh.category === id).length;
 </style>
 
 <script>
+  const listEl = document.getElementById('kList');
   const items = Array.from(document.querySelectorAll('.k-item'));
   const groups = Array.from(document.querySelectorAll('.k-group'));
   const tabBtns = Array.from(document.querySelectorAll('.k-tab'));
   const searchInput = document.getElementById('kSearch');
   const countEl = document.getElementById('kCount');
+  const answersUrl = listEl?.dataset.answersUrl || '/changshi-answers.json';
   const isEn = () => document.documentElement.getAttribute('data-lang') === 'en';
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  // 预缓存标题+摘要小写文本，输入搜索时无需重复读 DOM textContent
+  const baseTextByIdx = new Map();
+  items.forEach((it) => baseTextByIdx.set(Number(it.dataset.idx), (it.textContent || '').toLowerCase()));
+
+  // 正文数据按需拉取：用户首次展开条目、聚焦搜索或经锚点跳转时才加载一次并缓存
+  let answersData = null;
+  let answersPromise = null;
+  const fullTextByIdx = new Map();
+
+  function loadAnswers() {
+    if (answersData) return Promise.resolve(answersData);
+    if (!answersPromise) {
+      answersPromise = fetch(answersUrl)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (Array.isArray(data)) {
+            answersData = data;
+            data.forEach((pair, i) => {
+              const zh = Array.isArray(pair[0]) ? pair[0].join(' ') : '';
+              const en = Array.isArray(pair[1]) ? pair[1].join(' ') : '';
+              fullTextByIdx.set(i, (zh + ' ' + en).toLowerCase());
+            });
+          }
+          return answersData;
+        })
+        .catch(() => {
+          answersPromise = null;
+          return null;
+        });
+    }
+    return answersPromise;
+  }
+
+  function renderPara(text, langCls) {
+    const m = text.match(/^【(.+?)】$/);
+    if (m) return '<p class="k-sub' + langCls + '"><b>' + esc(m[1]) + '</b></p>';
+    return '<p' + (langCls ? ' class="' + langCls.trim() + '"' : '') + '>' + esc(text) + '</p>';
+  }
+
+  async function ensureAnswer(art) {
+    const ans = art.querySelector('.k-a');
+    if (!ans || ans.dataset.filled === '1') return;
+    const idx = Number(art.dataset.idx);
+    if (!answersData) {
+      ans.innerHTML = '<p><span class="zl-zh">正在载入正文…</span><span class="zl-en">Loading…</span></p>';
+    }
+    const data = await loadAnswers();
+    const pair = data && data[idx];
+    if (!pair) {
+      ans.innerHTML = '<p><span class="zl-zh">正文载入失败，请稍后重试。</span><span class="zl-en">Failed to load content. Please try again.</span></p>';
+      return;
+    }
+    const zh = pair[0] || [];
+    const en = pair[1];
+    let html = '';
+    if (en) {
+      for (let j = 0; j < zh.length; j++) {
+        html += renderPara(zh[j], ' zl-zh') + renderPara(en[j] ?? zh[j], ' zl-en');
+      }
+    } else {
+      for (let j = 0; j < zh.length; j++) html += renderPara(zh[j], '');
+    }
+    ans.innerHTML = html;
+    ans.dataset.filled = '1';
+  }
 
   function apply() {
     const tab = document.querySelector('.k-tab.active').dataset.tab;
-    const q = searchInput.value.trim();
+    if (listEl) listEl.dataset.tab = tab;
+    const q = searchInput.value.trim().toLowerCase();
     let visible = 0;
     groups.forEach((g) => {
       const head = g.querySelector('.k-group-title');
       let gShow = false;
       g.querySelectorAll('.k-item').forEach((it) => {
         const inCat = tab === 'all' || (tab === 'faq' ? it.dataset.faq === '1' : it.dataset.cat === tab);
-        const inQ = !q || it.textContent.includes(q);
+        let inQ = true;
+        if (q) {
+          const idx = Number(it.dataset.idx);
+          const baseTxt = baseTextByIdx.get(idx) || '';
+          const fullTxt = fullTextByIdx.get(idx) || '';
+          inQ = baseTxt.includes(q) || fullTxt.includes(q);
+        }
         const show = inCat && inQ;
         it.style.display = show ? '' : 'none';
         if (show) { gShow = true; visible++; }
@@ -659,7 +732,15 @@ const countOf = (id) => items.filter((m) => m.zh.category === id).length;
     tabBtns.forEach((x) => x.classList.toggle('active', x === b));
     apply();
   }));
-  searchInput.addEventListener('input', apply);
+  searchInput.addEventListener('focus', () => {
+    void loadAnswers().then(() => { if (searchInput.value.trim()) apply(); });
+  }, { once: true });
+  searchInput.addEventListener('input', () => {
+    apply();
+    if (!answersData && searchInput.value.trim()) {
+      void loadAnswers().then(() => apply());
+    }
+  });
   // EN/CN 切换后重算计数文案（lang.ts 的点击处理先跑，再刷新）
   document.addEventListener('click', (e) => {
     if (e.target && e.target.closest && e.target.closest('.lang-toggle')) setTimeout(apply, 0);
@@ -671,6 +752,7 @@ const countOf = (id) => items.filter((m) => m.zh.category === id).length;
     const ans = art.querySelector('.k-a');
     ans.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
+    if (open) void ensureAnswer(art);
   }));
 
   function openHash() {
@@ -678,13 +760,23 @@ const countOf = (id) => items.filter((m) => m.zh.category === id).length;
     if (!m) return;
     const el = document.getElementById('k-' + m[1]);
     if (!el) return;
+    // 若锚点目标不在默认 FAQ 内，切到「全部」保证可见
+    if (el.dataset.faq !== '1') {
+      const allBtn = tabBtns.find((b) => b.dataset.tab === 'all');
+      if (allBtn) {
+        tabBtns.forEach((x) => x.classList.toggle('active', x === allBtn));
+        apply();
+      }
+    }
     el.classList.add('open');
     const ans = el.querySelector('.k-a');
     ans.hidden = false;
     el.querySelector('.k-q').setAttribute('aria-expanded', 'true');
-    setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+    void ensureAnswer(el).then(() => {
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 40);
+    });
   }
   window.addEventListener('hashchange', openHash);
-  openHash();
   apply();
+  openHash();
 </script>

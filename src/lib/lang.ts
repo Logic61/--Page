@@ -225,7 +225,9 @@ const maybeSuggestLang = async () => {
 };
 
 export function initLang() {
-  applyAttrs();
+  // 默认中文态下 HTML 原始属性即中文，无需首屏执行 6 轮全文档 querySelectorAll；
+  // 仅当已切换为英文态或后续用户点击切语言时才扫描改写属性。
+  if (isEn()) applyAttrs();
   document.addEventListener('click', (e) => {
     const btn = (e.target as Element | null)?.closest?.('.lang-toggle');
     if (!btn) return;
@@ -235,5 +237,12 @@ export function initLang() {
     if (next === 'en') showLangNotice();
     else hideLangNotice();
   });
-  void maybeSuggestLang();
+  // IP 归属探测推迟到页面空闲后再发，不与首屏渲染或国内弱网抢连接池
+  const scheduleSuggest = () => {
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback;
+    if (ric) ric(() => void maybeSuggestLang(), { timeout: 2500 });
+    else window.setTimeout(() => void maybeSuggestLang(), 1200);
+  };
+  if (document.readyState === 'complete') scheduleSuggest();
+  else window.addEventListener('load', scheduleSuggest, { once: true });
 }

@@ -1,182 +1,16 @@
 ---
 /**
  * 访客星图：世界地图按来客所在逐地亮起，「亮起程度 = 来客多寡」；
- * 中国与美国细化到省州：省州界线常显，来客所在的省州点亮（取代整国涂色）。
- * 构建时静态生成，数据来自 src/data/visits.json（GoatCounter 快照：国家列表 +
- * 逐国下钻的省州明细，由 .github/workflows/visits.yml 每日更新）与
- * admin1-cn-us.json（固定底数据：中国 DataV GeoAtlas 省级 + 美国 us-atlas
- * 州界，绕向归一、分档简化后合成，如无特需不必更新）。
- * 省州明细需 GoatCounter 站点勾选 Region 采集（默认覆盖美国/俄罗斯/中国，
- * 见 scripts/snapshot-visits.mjs）；无明细时退回整国涂色、省界画墨线。
- * 数据未接入时只画一层暗金底图并给出提示，页面照常可用。
+ * 中国与美国细化到省州。
+ * 地图本身在构建时输出为独立静态图 dist/visit-map.svg（由 src/pages/visit-map.svg.ts 生成），
+ * 页面以 <img loading="lazy" decoding="async"> 按需加载，避免在首页 HTML 里塞入 220+ KB
+ * 内联路径与 260+ SVG DOM 节点；右侧保留静态统计卡片与 Top 10 排行表。
  */
-import visits from '../data/visits.json';
-import admin1Data from '../data/admin1-cn-us.json';
-import { feature } from 'topojson-client';
-import { geoNaturalEarth1, geoPath } from 'd3-geo';
-import isoCountries from 'i18n-iso-countries';
-import zhLocale from 'i18n-iso-countries/langs/zh.json';
-import worldData from 'world-atlas/countries-110m.json';
+import { buildVisitMapData, fmtVisit, W, H } from '../lib/visit-map';
 
-const W = 960;
-const H = 500;
-
-type CountryHit = { code: string; visitors: number; views: number };
-type RegionHit = { country: string; name: string; views: number };
-type RangeStats = { visitors: number; views: number; countries: CountryHit[]; regions?: RegionHit[] };
-
-const all: RangeStats = visits.all ?? { visitors: 0, views: 0, countries: [] };
-
-// 香港、澳门、台湾同属中国，不按国家单列：国家计数并入 CN，
-// 省州明细中 country 为 HK / MO / TW 的记录一并归到 CN，随中国省级底数据点亮
-const CN_PARTS = new Set(['HK', 'MO', 'TW']);
-const byCountry = new Map<string, CountryHit>();
-for (const c of all.countries) {
-  const code = CN_PARTS.has(c.code) ? 'CN' : c.code;
-  const prev = byCountry.get(code);
-  if (prev) {
-    prev.visitors += c.visitors;
-    prev.views += c.views;
-  } else {
-    byCountry.set(code, { ...c, code });
-  }
-}
-const countries = [...byCountry.values()];
-const hits = new Map(countries.map((c) => [c.code, c]));
-
-const hasData = countries.length > 0;
-const maxVisitors = Math.max(1, ...countries.map((c) => c.visitors));
-
-isoCountries.registerLocale(zhLocale as Parameters<typeof isoCountries.registerLocale>[0]);
-
-const projection = geoNaturalEarth1().fitExtent(
-  [
-    [8, 8],
-    [W - 8, H - 8],
-  ],
-  { type: 'Sphere' },
-);
-const pathOf = geoPath(projection);
-
-// 坐标压到一位小数：110m 底图上误差 <1px，HTML 体积约省三成
-const shrink = (d: string) => d.replace(/\d+\.\d+/g, (n) => String(Math.round(Number(n) * 10) / 10));
-
-const topo = worldData as unknown as Parameters<typeof feature>[0];
-const world = feature(topo, (topo as any).objects.countries) as unknown as {
-  features: Array<{ id?: string | number | null; properties?: { name?: string } }>;
-};
-
-const shapes = world.features.map((f) => {
-  const num = String(f.id ?? '').padStart(3, '0');
-  const alpha2 = /^\d{3}$/.test(num) ? isoCountries.numericToAlpha2(num) : undefined;
-  const hit = alpha2 ? hits.get(alpha2) ?? null : null;
-  const opacity = hit ? 0.1 + 0.82 * (Math.log1p(hit.visitors) / Math.log1p(maxVisitors)) : 0;
-  return {
-    key: alpha2 ?? `x-${f.id ?? f.properties?.name ?? 'unknown'}`,
-    d: shrink(pathOf(f as any) ?? ''),
-    name: (alpha2 ? isoCountries.getName(alpha2, 'zh') ?? alpha2 : f.properties?.name) ?? '',
-    nameEn: (alpha2 ? isoCountries.getName(alpha2, 'en') ?? alpha2 : f.properties?.name) ?? '',
-    hit,
-    opacity: Number(opacity.toFixed(2)),
-  };
-});
-
-// 有来客的地方后画（压在上层），免得国境描边被邻国盖掉
-shapes.sort((a, b) => Number(Boolean(a.hit)) - Number(Boolean(b.hit)));
-
-const rank = [...countries]
-  .sort((a, b) => b.visitors - a.visitors)
-  .slice(0, 10)
-  .map((c) => ({
-    ...c,
-    name: isoCountries.getName(c.code, 'zh') ?? c.code,
-    nameEn: isoCountries.getName(c.code, 'en') ?? c.code,
-  }));
-const listMax = Math.max(1, rank[0]?.visitors ?? 1);
-
-const fmt = (n: number) => n.toLocaleString('zh-CN');
-const updatedText = visits.updated ? String(visits.updated).slice(0, 10) : '';
-
-/* ---------------- 省州层（中国、美国细化到省级/州级） ---------------- */
-
-// 底数据里的省州名已按中文收录（含美国州名的中文译名），英文侧在此反查
-const adminEnNames: Record<string, string> = {
-  北京: 'Beijing', 天津: 'Tianjin', 河北: 'Hebei', 山西: 'Shanxi', 内蒙古: 'Inner Mongolia',
-  辽宁: 'Liaoning', 吉林: 'Jilin', 黑龙江: 'Heilongjiang', 上海: 'Shanghai', 江苏: 'Jiangsu',
-  浙江: 'Zhejiang', 安徽: 'Anhui', 福建: 'Fujian', 江西: 'Jiangxi', 山东: 'Shandong',
-  河南: 'Henan', 湖北: 'Hubei', 湖南: 'Hunan', 广东: 'Guangdong', 广西: 'Guangxi',
-  海南: 'Hainan', 重庆: 'Chongqing', 四川: 'Sichuan', 贵州: 'Guizhou', 云南: 'Yunnan',
-  西藏: 'Tibet', 陕西: 'Shaanxi', 甘肃: 'Gansu', 青海: 'Qinghai', 宁夏: 'Ningxia',
-  新疆: 'Xinjiang', 台湾: 'Taiwan', 香港: 'Hong Kong', 澳门: 'Macau',
-  阿拉巴马州: 'Alabama', 阿拉斯加州: 'Alaska', 亚利桑那州: 'Arizona', 科罗拉多州: 'Colorado',
-  佛罗里达州: 'Florida', 佐治亚州: 'Georgia', 印第安纳州: 'Indiana', 堪萨斯州: 'Kansas',
-  缅因州: 'Maine', 马萨诸塞州: 'Massachusetts', 明尼苏达州: 'Minnesota', 新泽西州: 'New Jersey',
-  北卡罗来纳州: 'North Carolina', 北达科他州: 'North Dakota', 俄克拉何马州: 'Oklahoma',
-  宾夕法尼亚州: 'Pennsylvania', 南达科他州: 'South Dakota', 得克萨斯州: 'Texas',
-  怀俄明州: 'Wyoming', 康涅狄格州: 'Connecticut', 密苏里州: 'Missouri', 西弗吉尼亚州: 'West Virginia',
-  伊利诺伊州: 'Illinois', 新墨西哥州: 'New Mexico', 阿肯色州: 'Arkansas', 加利福尼亚州: 'California',
-  特拉华州: 'Delaware', 哥伦比亚特区: 'District of Columbia', 夏威夷州: 'Hawaii', 艾奥瓦州: 'Iowa',
-  肯塔基州: 'Kentucky', 马里兰州: 'Maryland', 密歇根州: 'Michigan', 密西西比州: 'Mississippi',
-  蒙大拿州: 'Montana', 新罕布什尔州: 'New Hampshire', 纽约州: 'New York', 俄亥俄州: 'Ohio',
-  俄勒冈州: 'Oregon', 田纳西州: 'Tennessee', 犹他州: 'Utah', 弗吉尼亚州: 'Virginia',
-  华盛顿州: 'Washington', 威斯康星州: 'Wisconsin', 美属萨摩亚: 'American Samoa', 关岛: 'Guam',
-  北马里亚纳群岛: 'Northern Mariana Islands', 内布拉斯加州: 'Nebraska', 南卡罗来纳州: 'South Carolina',
-  波多黎各: 'Puerto Rico', 美属维尔京群岛: 'U.S. Virgin Islands', 爱达荷州: 'Idaho',
-  内华达州: 'Nevada', 佛蒙特州: 'Vermont', 路易斯安那州: 'Louisiana', 罗得岛州: 'Rhode Island',
-};
-
-const adminTopo = admin1Data as unknown as Parameters<typeof feature>[0];
-const adminFC = feature(adminTopo, (adminTopo as any).objects.admin1) as unknown as {
-  features: Array<{ properties: { name: string; country: string }; geometry: any }>;
-};
-
-const adminAreas = adminFC.features.map((f) => ({
-  name: f.properties.name,
-  nameEn: adminEnNames[f.properties.name] ?? f.properties.name,
-  country: f.properties.country,
-  d: shrink(pathOf(f as any) ?? ''),
-}));
-
-// 来客省州（GoatCounter 地区明细）：API 只给地区英文名（Shanghai / California 等），
-// 经别名表（含 MaxMind 的变体拼写）归一到 admin1 底数据的中文名
-const regionAliases: Record<string, string> = {
-  'nei mongol': '内蒙古', xizang: '西藏', tibet: '西藏',
-  'ningxia hui': '宁夏', 'xinjiang uygur': '新疆', 'guangxi zhuang': '广西',
-  macao: '澳门', macau: '澳门', 'hong kong': '香港', 'hong kong sar': '香港',
-};
-const normName = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
-const zhByRegionName = new Map<string, string>();
-for (const [zh, en] of Object.entries(adminEnNames)) zhByRegionName.set(normName(en), zh);
-for (const [en, zh] of Object.entries(regionAliases)) zhByRegionName.set(normName(en), zh);
-const areaByKey = new Map(adminAreas.map((a) => [`${a.country}:${a.name}`, a]));
-
-const areaHits = new Map<(typeof adminAreas)[number], number>();
-for (const r of all.regions ?? []) {
-  const zh = zhByRegionName.get(normName(r.name));
-  const country = CN_PARTS.has(r.country) ? 'CN' : r.country;
-  const a = zh ? areaByKey.get(`${country}:${zh}`) : undefined;
-  if (!a) continue;
-  areaHits.set(a, (areaHits.get(a) ?? 0) + r.views);
-}
-
-// 该国的省州已亮起时，整国不再涂色（美国领土划归各州同理）
-const litCountries = new Set([...areaHits.keys()].map((a) => a.country));
-// 是否整国涂色可见：国家有数据且省州明细还没接住它（此时省界改画墨线，压在亮金上）
-const wholeLit = (code: string) => Boolean(hits.get(code)?.visitors) && !litCountries.has(code);
-const maxAdminHits = Math.max(1, ...areaHits.values());
-const adminOpacity = (h: number) => 0.1 + 0.82 * (Math.log1p(h) / Math.log1p(maxAdminHits));
-
-// 亮起的省州后画（压在邻省描边之上）
-const adminList = [...adminAreas].sort((x, y) => Number(areaHits.has(x)) - Number(areaHits.has(y)));
-
-const ariaSummary = hasData
-  ? `访客星图：累计 ${fmt(all.views)} 次到访，来自 ${countries.length} 个国家和地区` +
-    (areaHits.size ? `，${areaHits.size} 个省州亮起` : '')
-  : '访客星图：访问统计尚未接入';
-const ariaSummaryEn = hasData
-  ? `Visitor star map: ${fmt(all.views)} visits from ${countries.length} countries and regions` +
-    (areaHits.size ? `, ${areaHits.size} provinces or states lit` : '')
-  : 'Visitor star map: statistics not connected yet';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { all, countries, hasData, rank, listMax, updatedText, ariaSummary, ariaSummaryEn } = buildVisitMapData();
+const fmt = fmtVisit;
 ---
 
 <section class="vp" aria-label="访客星图" data-en-aria="Visitor star map">
@@ -188,61 +22,16 @@ const ariaSummaryEn = hasData
 
   <div class="vp-grid">
     <div class="vp-mapwrap">
-      <svg class="vp-map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={ariaSummary} data-en-aria={ariaSummaryEn}>
-        <defs>
-          <radialGradient id="vpGlow" cx="50%" cy="46%" r="64%">
-            <stop offset="0%" stop-color="#f6d98a" stop-opacity="0.1" />
-            <stop offset="60%" stop-color="#f6d98a" stop-opacity="0.032" />
-            <stop offset="100%" stop-color="#f6d98a" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <rect x="0" y="0" width={W} height={H} fill="url(#vpGlow)" />
-        <g class="vp-countries">
-          {
-            shapes.map((s) => (
-              <path
-                d={s.d}
-                class:list={['vp-c', { 'vp-on': Boolean(s.hit) && !litCountries.has(s.key) }]}
-                data-en-tip={
-                  s.hit
-                    ? `${s.nameEn} · ${fmt(s.hit.visitors)} visitors / ${fmt(s.hit.views)} views`
-                    : s.nameEn
-                }
-                style={
-                  s.hit
-                    ? `--o:${s.opacity};--os:${Math.min(1, s.opacity + 0.25).toFixed(2)}`
-                    : undefined
-                }
-              >
-                <title>
-                  {s.hit
-                    ? `${s.name} · ${fmt(s.hit.visitors)} 人／${fmt(s.hit.views)} 次`
-                    : s.name}
-                </title>
-              </path>
-            ))
-          }
-        </g>
-        <g class="vp-admin1">
-          {
-            adminList.map((a) => {
-              const h = areaHits.get(a) ?? 0;
-              const o = h ? adminOpacity(h) : 0;
-              const ink = h === 0 && wholeLit(a.country);
-              return (
-                <path
-                  d={a.d}
-                  class:list={['vp-a1', { 'vp-on': h > 0, 'vp-ink': ink }]}
-                  data-en-tip={h ? `${a.nameEn} · ${fmt(h)} visits` : a.nameEn}
-                  style={h ? `--o:${o.toFixed(2)};--os:${Math.min(1, o + 0.25).toFixed(2)}` : undefined}
-                >
-                  <title>{h ? `${a.name} · ${fmt(h)} 次到访` : a.name}</title>
-                </path>
-              );
-            })
-          }
-        </g>
-      </svg>
+      <img
+        class="vp-map"
+        src={`${base}/visit-map.svg`}
+        width={W}
+        height={H}
+        alt={ariaSummary}
+        data-en-alt={ariaSummaryEn}
+        loading="lazy"
+        decoding="async"
+      />
       {!hasData && (
         <p class="vp-pending"><span class="zl-zh">统计尚在接入 · 来客渐多之后，此处逐地亮起</span><span class="zl-en">Statistics are coming online — as guests arrive, places here will light up one by one</span></p>
       )}
@@ -359,50 +148,6 @@ const ariaSummaryEn = hasData
     display: block;
     width: 100%;
     height: auto;
-  }
-  .vp-c {
-    fill: rgba(246, 217, 138, 0.055);
-    stroke: rgba(240, 213, 159, 0.14);
-    stroke-width: 0.6;
-    vector-effect: non-scaling-stroke;
-    transition: fill 0.25s ease, stroke 0.25s ease, filter 0.25s ease;
-  }
-  .vp-c.vp-on {
-    fill: rgba(246, 217, 138, var(--o));
-    stroke: rgba(255, 236, 180, var(--os));
-    stroke-width: 0.8;
-  }
-  .vp-c:hover {
-    fill: #ffeaa6;
-    stroke: #fff5cf;
-    filter: drop-shadow(0 0 6px rgba(255, 224, 138, 0.55));
-  }
-
-  /* 省州界线（中国省级 + 美国州级）：常显细描边作底；来客所在省州点亮，
-     未点亮的只描边不响应指针，免得挡住下方国家层的悬停 */
-  .vp-a1 {
-    fill: none;
-    stroke: rgba(240, 213, 159, 0.13);
-    stroke-width: 0.5;
-    vector-effect: non-scaling-stroke;
-    pointer-events: none;
-    transition: fill 0.25s ease, stroke 0.25s ease, filter 0.25s ease;
-  }
-  /* 整国仍涂亮金时（该国尚无省州级数据），省界改画深色墨线才看得见 */
-  .vp-a1.vp-ink {
-    stroke: rgba(88, 60, 14, 0.55);
-    stroke-width: 0.6;
-  }
-  .vp-a1.vp-on {
-    fill: rgba(246, 217, 138, var(--o));
-    stroke: rgba(255, 236, 180, var(--os));
-    stroke-width: 0.7;
-    pointer-events: auto;
-  }
-  .vp-a1.vp-on:hover {
-    fill: #ffeaa6;
-    stroke: #fff5cf;
-    filter: drop-shadow(0 0 6px rgba(255, 224, 138, 0.55));
   }
 
   .vp-pending {
@@ -528,12 +273,6 @@ const ariaSummaryEn = hasData
   @media (max-width: 560px) {
     .vp {
       width: min(100% - 1.3rem, 76rem);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .vp-c,
-    .vp-a1 {
-      transition: none;
     }
   }
 </style>

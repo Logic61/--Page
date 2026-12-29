@@ -8,11 +8,10 @@
 //   · 玄金顶栏 GoldNav（z-index 70）→ 传 gold，浮层提到 80 才压得住
 // 页面自绘顶栏时（Base hideNav），用 <Base search="gold"> 打开即可。
 //
-// 数据源：src/data/search-index.json（由 scripts/gen-knowledge.mjs 生成），
-// 含「修炼常识」全部条目、《神机秘闻》十一篇，以及法门与闲文的独立篇章，
-// 故任意页面的搜索都是全站搜索。
+// 数据源：public/search-index.json（由 scripts/gen-knowledge.mjs 生成），
+// 仅在用户首次打开搜索时按需 fetch 并缓存在内存中，不再内联进每个页面的 HTML，
+// 全站每页立省 ~91 KB HTML 体积与同步 JS 解析开销。
 // ============================================================
-import searchIndex from '../data/search-index.json';
 
 interface Props {
   /** 顶栏为玄金令牌（GoldNav）时开启：浮层 z-index 提到 80，压过顶栏的 70 */
@@ -42,7 +41,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </div>
 </div>
 
-<script define:vars={{ searchIndex, base }}>
+<script define:vars={{ base }}>
   // 顶栏可能在浮层之后才解析（页面自绘的 GoldNav 位于 <main> 内），
   // 故把绑定推迟到 DOM 就绪，避免取不到 #searchToggle。
   const initSearch = () => {
@@ -52,14 +51,36 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     const sr = document.getElementById('searchResults');
     const sc = document.getElementById('searchClose');
     if (!so || !si || !sr) return;
+    let searchIndex = null;
+    let indexPromise = null;
     const isEn = () => document.documentElement.getAttribute('data-lang') === 'en';
     const HINT = () =>
       isEn()
         ? '<p class="search-hint">Type to search Cultivation Essentials, the Hidden Records series, and pages of the Paths and Essays.</p>'
         : '<p class="search-hint">输入关键词，可搜索修炼常识、《神机秘闻》秘闻，以及法门与闲文篇章</p>';
+    const loadIndex = () => {
+      if (searchIndex) return Promise.resolve(searchIndex);
+      if (!indexPromise) {
+        indexPromise = fetch(base + '/search-index.json')
+          .then((r) => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then((data) => {
+            searchIndex = Array.isArray(data) ? data : [];
+            return searchIndex;
+          })
+          .catch(() => {
+            indexPromise = null;
+            return null;
+          });
+      }
+      return indexPromise;
+    };
     const openSearch = () => {
       so.setAttribute('aria-hidden', 'false');
       document.body.classList.add('search-open');
+      void loadIndex();
       setTimeout(() => si.focus(), 30);
     };
     const closeSearch = () => {
@@ -82,10 +103,24 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       else if (e.key === 'Escape' && so.getAttribute('aria-hidden') === 'false') closeSearch();
     });
     const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    si.addEventListener('input', () => {
+    const renderResults = () => {
       const en = isEn();
       const q = si.value.trim().toLowerCase();
       if (!q) { sr.innerHTML = HINT(); return; }
+      if (!searchIndex) {
+        sr.innerHTML = en
+          ? '<p class="search-hint">Loading search index…</p>'
+          : '<p class="search-hint">正在载入搜索索引…</p>';
+        void loadIndex().then((data) => {
+          if (data) renderResults();
+          else if (si.value.trim()) {
+            sr.innerHTML = en
+              ? '<p class="search-hint">Failed to load search index. Please try again.</p>'
+              : '<p class="search-hint">搜索索引加载失败，请稍后重试</p>';
+          }
+        });
+        return;
+      }
       // 语种字段：en 模式下优先 titleEn/snippetEn/categoryEn，缺失回落中文；
       // 过滤时中英两套字段都参与匹配，任一侧能搜到都算命中
       const ttl = (h) => (en && h.titleEn ? h.titleEn : h.title);
@@ -114,7 +149,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         ? '<p class="search-hint">No results for “' + esc(q) + '”</p>'
         : '<p class="search-hint">未找到与「' + esc(q) + '」相关的内容</p>';
       sr.innerHTML = html;
-    });
+    };
+    si.addEventListener('input', renderResults);
     // 站点是纯静态多页应用，结果链接直接跳转即可
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSearch, { once: true });
@@ -195,6 +231,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .search-results :global(.search-hit b) { display: block; color: var(--heading); font-size: 0.98rem; letter-spacing: 0.06em; }
   .search-results :global(.search-hit span) { display: block; margin-top: 0.3rem; color: var(--bone-faint); font-size: 0.8rem; line-height: 1.8; }
   .search-results :global(.search-hit:hover b) { color: var(--bronze-bright); }
+
+  :global(html.is-mobile) .search-overlay {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(5, 8, 12, 0.95);
+  }
 
   @media (max-width: 768px) {
     .search-overlay {

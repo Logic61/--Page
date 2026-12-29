@@ -541,8 +541,24 @@ main.ink-gold::before {
   transform: translateZ(0);
 }
 
-/* 移动端性能保护：关闭持续触发 CPU 重绘的文字背景位移动画，缩短入场过渡让滚动更跟手 */
+/* 移动端性能保护：切用轻量化移动背景小图、关闭持续触发 CPU 重绘的文字背景位移动画、缩短入场过渡 */
+html.is-mobile main.ink-gold::before {
+  background-image: var(--ink-gold-bg-m, var(--ink-gold-bg));
+}
+html.is-mobile main.ink-gold .page-intro h1,
+html.is-mobile main.ink-gold .hero-title,
+html.is-mobile main.ink-gold h1.section-title {
+  animation: none;
+  text-shadow: none;
+}
+html.is-mobile .js .reveal {
+  transform: translateY(14px);
+  transition: opacity 0.45s var(--ease-soft), transform 0.45s var(--ease-soft);
+}
 @media (max-width: 768px) {
+  main.ink-gold::before {
+    background-image: var(--ink-gold-bg-m, var(--ink-gold-bg));
+  }
   main.ink-gold .page-intro h1,
   main.ink-gold .hero-title,
   main.ink-gold h1.section-title {

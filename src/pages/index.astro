@@ -7,7 +7,6 @@
 // 法阵保持高亮度鎏金，不做压暗处理。
 import Analytics from '../components/Analytics.astro';
 import GoldNav from '../components/GoldNav.astro';
-import NineStarArray from '../components/ritual/NineStarArray.astro';
 import SearchOverlay from '../components/SearchOverlay.astro';
 import SeoHead from '../components/SeoHead.astro';
 import VisitMap from '../components/VisitMap.astro';
@@ -82,16 +81,13 @@ const branches = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    {/* 树贴图是首屏最大资源（约 1MB）：仅桌面端预载（>=769px），
-        移动端走独立轻量首页，不下载 1MB 大图与 2000+ SVG 法阵节点 */}
-    <link rel="preload" as="image" href={`${base}/分支图-final-gold.png`} media="(min-width: 769px)" fetchpriority="high" />
     {/* 首页是独立文档（不走 Base 布局），SEO head 由 SeoHead 组件统一提供 */}
     <SeoHead
       title="太易之音 · 法脉总览 · 上古祝门"
       description="太易之音，上古祝门法脉总览。一树四枝：法门、修炼常识、秘闻、闲文。祝，音也——以诵祝通窍开脉，锻炼神形，追求天人合一，万物一祝。"
       keywords="太易之音, 上古祝门, 祝门, 祝法, 祝由, 巫祝, 法门, 修炼常识, 秘闻, 闲文"
     />
-    <script is:inline>
+    <script is:inline define:vars={{ treePreloadUrl: `${base}/分支图-final-gold.png` }}>
       (function () {
         // 中英语言：早置 data-lang，先于首帧执行，避免闪档（缺省即中文）
         var l = null;
@@ -107,6 +103,14 @@ const branches = [
         var isCoarse = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse) and (max-width: 1024px)').matches;
         if (isMobileUa || isNarrow || isCoarse) {
           r.classList.add('is-mobile');
+        } else {
+          // 仅真桌面端在 <head> 预载 1MB 树贴图，杜绝手机 QQ 980px 视口误触发预载
+          var link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'image';
+          link.href = treePreloadUrl;
+          link.setAttribute('fetchpriority', 'high');
+          document.head.appendChild(link);
         }
       })();
     </script>
@@ -286,16 +290,21 @@ const branches = [
         </svg>
 
         <div class="map-frame">
-          <!-- 法阵：仅在桌面端（>=769px）挂载，移动端保留在 template 内不被解析、不发 17 张雷纹图请求 -->
-          <div class="array-layer" id="desktopArrayHost" aria-hidden="true"></div>
-          <template id="desktopArrayTpl">
-            <NineStarArray structureDim={0} />
-          </template>
-          <!-- 树贴图（真 alpha 版）：用 picture 拦截移动端下载 1MB 大图，桌面端完全不变 -->
-          <picture>
-            <source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
-            <img class="map-img" src={`${base}/分支图-final-gold.png`} width="1366" height="2049" alt="太易之音分支图：法门、修炼常识、秘闻、闲文" loading="eager" fetchpriority="high" />
-          </picture>
+          <!-- 法阵：外置为 dist/desktop-array.svg，仅桌面端（非 is-mobile 且 >=769px）按需加载并注入，
+               移动端首页 HTML 彻底甩掉 184 KB（2292 个 SVG 节点）与 17 张雷纹图请求 -->
+          <div class="array-layer" id="desktopArrayHost" data-src={`${base}/desktop-array.svg`} aria-hidden="true"></div>
+          <!-- 树贴图（真 alpha 版）：移动端即使 QQ 视口异常上报 >768px 也不会下载 1MB 大图，
+               桌面端由紧随其后的内联脚本在首帧前同步赋予 src（配合 head preload 零延迟） -->
+          <img
+            class="map-img"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            data-desktop-src={`${base}/分支图-final-gold.png`}
+            width="1366"
+            height="2049"
+            alt="太易之音分支图：法门、修炼常识、秘闻、闲文"
+            loading="eager"
+            fetchpriority="high"
+          />
           {branches.map((b) => (
             <a
               class="map-hotspot"
@@ -311,16 +320,14 @@ const branches = [
                   aria-label + 页脚 nav 三处覆盖，不在这里放可见文本。 */}
               <span class="hotspot-ring" aria-hidden="true"></span>
               {b.name === '法门' && (
-                <picture>
-                  <source media="(max-width: 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
-                  <img
-                    class="hotspot-rune"
-                    src={`${base}/leiwen/17-gold.png`}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                  />
-                </picture>
+                <img
+                  class="hotspot-rune"
+                  src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                  data-desktop-src={`${base}/leiwen/17-gold.png`}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                />
               )}
             </a>
           ))}
@@ -328,18 +335,28 @@ const branches = [
       </div>
       <script is:inline>
         (function () {
-          // 仅桌面端（非 is-mobile 且 >=769px）挂载九星芒法阵，移动端完全跳过 2000+ SVG 节点与 17 张雷纹图
+          // 仅桌面端（非 is-mobile 且 >=769px）加载树图与九星芒法阵；移动端 0 字节、0 SVG 节点
           var mq = window.matchMedia('(min-width: 769px)');
-          function mountArray() {
-            if (document.documentElement.classList.contains('is-mobile')) return;
+          var mounted = false;
+          function mountDesktop() {
+            if (mounted || document.documentElement.classList.contains('is-mobile')) return;
+            mounted = true;
+            document.querySelectorAll('img[data-desktop-src]').forEach(function (img) {
+              var s = img.getAttribute('data-desktop-src');
+              if (s && img.getAttribute('src') !== s) img.setAttribute('src', s);
+            });
             var host = document.getElementById('desktopArrayHost');
-            var tpl = document.getElementById('desktopArrayTpl');
-            if (!host || !tpl || host.childElementCount > 0) return;
-            host.appendChild(tpl.content.cloneNode(true));
+            var url = host && host.getAttribute('data-src');
+            if (host && url && host.childElementCount === 0) {
+              fetch(url)
+                .then(function (r) { return r.ok ? r.text() : ''; })
+                .then(function (svg) { if (svg) host.innerHTML = svg; })
+                .catch(function () {});
+            }
           }
-          if (mq.matches) mountArray();
-          if (mq.addEventListener) mq.addEventListener('change', function (e) { if (e.matches) mountArray(); });
-          else if (mq.addListener) mq.addListener(function (e) { if (e.matches) mountArray(); });
+          if (mq.matches) mountDesktop();
+          if (mq.addEventListener) mq.addEventListener('change', function (e) { if (e.matches) mountDesktop(); });
+          else if (mq.addListener) mq.addListener(function (e) { if (e.matches) mountDesktop(); });
 
           // 移动端快捷搜索按钮复用顶栏 #searchToggle
           var mBtn = document.getElementById('mSearchBtn');

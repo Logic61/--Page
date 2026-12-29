@@ -243,7 +243,14 @@ const backLabelEn = Astro.props.backLabelEn ?? 'Back to All Paths';
   };
   desktop.addEventListener('change', syncViewport);
 
-  const onScroll = () => nav?.classList.toggle('is-scrolled', window.scrollY > 6);
+  let isScrolled = false;
+  const onScroll = () => {
+    const next = window.scrollY > 6;
+    if (next !== isScrolled) {
+      isScrolled = next;
+      nav?.classList.toggle('is-scrolled', next);
+    }
+  };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 </script>
@@ -835,6 +842,16 @@ const backLabelEn = Astro.props.backLabelEn ?? 'Back to All Paths';
     .gnav:not(.is-zhoufa) .gnav-burger {
       display: flex;
     }
+  }
+
+  :global(html.is-mobile) .gnav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: linear-gradient(180deg, rgba(18, 12, 7, 0.97) 0%, rgba(9, 6, 3, 0.99) 100%);
+  }
+  :global(html.is-mobile) .gnav-scrim {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   @media (max-width: 768px) {

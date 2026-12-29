@@ -64,7 +64,7 @@ const description = essay.summary;
     <div
       class="xianwen-pattern"
       aria-hidden="true"
-      style={`background-image:url('${base}/bg/shanhe-gold.webp')`}
+      style={`--bg-d:url('${base}/bg/shanhe-gold.webp');--bg-m:url('${base}/bg/mobile/shanhe-gold.webp')`}
     ></div>
     <div class="xw-scrim" aria-hidden="true"></div>
 
@@ -216,6 +216,7 @@ const description = essay.summary;
     inset: 0;
     z-index: 0;
     pointer-events: none;
+    background-image: var(--bg-d);
     background-repeat: no-repeat;
     background-position: 50% 50%;
     background-size: cover;
@@ -497,6 +498,34 @@ const description = essay.summary;
   /* ============================================================
      Mobile collapse
      ============================================================ */
+
+  :global(html.is-mobile) .xianwen-pattern {
+    background-image: var(--bg-m);
+    transform: translateZ(0);
+  }
+  :global(html.is-mobile) .xianwen-grain {
+    mix-blend-mode: normal;
+    opacity: 0.25;
+  }
+  :global(html.is-mobile) .xianwen-mark,
+  :global(html.is-mobile) .xianwen-title {
+    animation: none;
+  }
+
+  @media (max-width: 768px) {
+    .xianwen-pattern {
+      background-image: var(--bg-m);
+      transform: translateZ(0);
+    }
+    .xianwen-grain {
+      mix-blend-mode: normal;
+      opacity: 0.25;
+    }
+    .xianwen-mark,
+    .xianwen-title {
+      animation: none;
+    }
+  }
 
   @media (max-width: 720px) {
     .xianwen-hero { padding: 2.2rem 0 2.5rem; }
