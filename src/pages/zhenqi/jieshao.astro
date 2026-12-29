@@ -4,6 +4,7 @@ import BranchSteps from '../../components/BranchSteps.astro';
 import GateIntro from '../../components/GateIntro.astro';
 import Comments from '../../components/Comments.astro';
 import Treatise from '../../components/Treatise.astro';
+import ContactQr from '../../components/ContactQr.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -83,6 +84,8 @@ const chapters = [
     subtitle="外气 · 神气 · 激发"
     subtitleEn="Outer Qi · Spirit-Qi · Quickening"
   >
+    <ContactQr />
+
     <Treatise
       headTitle="真龙虎合气法"
       headTitleEn="The True Dragon-Tiger Qi-Merging Method"

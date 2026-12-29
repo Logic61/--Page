@@ -124,9 +124,9 @@ const limbs = [
     w1: 9,
     plaque: pt(288, 190),
     twigs: [
-      { id: 'tD1', leaf: 'danji', t: 0.3, bez: [pt(578, 419), pt(524, 388), pt(496, 368), pt(472, 350)], w0: 11, w1: 4, plaque: pt(472, 333) },
-      { id: 'tD2', leaf: 'fangzhong', t: 0.55, bez: [pt(472, 368), pt(420, 330), pt(394, 306), pt(372, 282)], w0: 10, w1: 4, plaque: pt(372, 265) },
-      { id: 'tD3', leaf: 'yangsheng', t: 0.8, bez: [pt(366, 288), pt(328, 244), pt(306, 220), pt(290, 198)], w0: 9, w1: 4, plaque: pt(290, 181) },
+      { id: 'tD1', leaf: 'yishen', t: 0.3, bez: [pt(578, 419), pt(524, 388), pt(496, 368), pt(472, 350)], w0: 11, w1: 4, plaque: pt(472, 333) },
+      { id: 'tD2', leaf: 'zhuangong', t: 0.55, bez: [pt(472, 368), pt(420, 330), pt(394, 306), pt(372, 282)], w0: 10, w1: 4, plaque: pt(372, 265) },
+      { id: 'tD3', leaf: 'shoujue', t: 0.8, bez: [pt(366, 288), pt(328, 244), pt(306, 220), pt(290, 198)], w0: 9, w1: 4, plaque: pt(290, 181) },
     ],
   },
   {

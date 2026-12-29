@@ -1,0 +1,142 @@
+---
+import Zl from './Zl.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const groups = [
+  { label: '二群', num: '2', groupNo: '928608590', img: 'QQ群二维码-二群.webp' },
+  { label: '三群', num: '3', groupNo: '872230477', img: 'QQ群二维码-三群.webp' },
+  { label: '四群', num: '4', groupNo: '830585479', img: 'QQ群二维码-四群.webp' },
+];
+---
+
+<div class="cqr">
+  <div class="cqr-row cqr-row--main">
+    <figure class="cqr-item">
+      <div class="cqr-frame">
+        <img src={`${base}/公众号二维码.jpg`} alt="公众号二维码" data-en-alt="WeChat Official Account QR code" />
+      </div>
+      <figcaption class="cqr-cap kai"><Zl zh="扫码关注 · 联系巫恒先生" en="Scan to follow · Contact Master Wuheng" /></figcaption>
+    </figure>
+    <figure class="cqr-item">
+      <div class="cqr-frame">
+        <img src={`${base}/微信好友二维码.png`} alt="个人微信二维码" data-en-alt="Personal WeChat QR code" />
+      </div>
+      <figcaption class="cqr-cap kai"><Zl zh="扫码添加 · 微信好友" en="Scan to add me on WeChat" /></figcaption>
+    </figure>
+  </div>
+
+  <div class="cqr-row cqr-row--groups">
+    {
+      groups.map((g) => (
+        <figure class="cqr-item">
+          <div class="cqr-frame">
+            <img src={`${base}/${g.img}`} alt={`太易之道${g.label}QQ群二维码`} data-en-alt={`QQ Group ${g.num} QR code`} width="640" height="640" />
+          </div>
+          <figcaption class="cqr-cap kai">
+            <span class="cqr-name"><Zl zh={`太易之道（${g.label}）`} en={`QQ Group ${g.num}`} /></span>
+            <span class="cqr-no"><span class="zl-zh">群号 </span><span class="zl-en">No. </span>{g.groupNo}</span>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .cqr {
+    width: min(calc(100% - 2.2rem), 50rem);
+    margin: clamp(1.6rem, 3.5vw, 2.4rem) auto;
+    padding: clamp(1rem, 2.4vw, 1.5rem);
+    border: 1px dashed color-mix(in srgb, var(--branch-accent, #c2a265) 36%, transparent);
+    border-radius: 4px;
+    background: rgba(6, 10, 14, 0.78);
+  }
+  .cqr-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(0.7rem, 3vw, 2.2rem);
+  }
+  .cqr-row--groups {
+    margin-top: clamp(1.1rem, 2.4vw, 1.5rem);
+    padding-top: clamp(1rem, 2.2vw, 1.4rem);
+    border-top: 1px solid rgba(194, 162, 101, 0.16);
+  }
+  .cqr-item {
+    margin: 0;
+    min-width: 0;
+    text-align: center;
+  }
+  .cqr-row--main .cqr-item {
+    flex: 0 1 11.5rem;
+  }
+  .cqr-row--groups .cqr-item {
+    flex: 0 1 9.5rem;
+  }
+  .cqr-frame {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 0.45rem;
+    border: 1px solid color-mix(in srgb, var(--branch-accent, #c2a265) 45%, transparent);
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+  }
+  .cqr-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .cqr-cap {
+    margin-top: 0.6rem;
+    color: #e2d7c2;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+  .cqr-name {
+    display: block;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .cqr-no {
+    display: block;
+    font-size: 0.9em;
+    color: #c8bda8;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 640px) {
+    .cqr {
+      margin-block: 1.3rem;
+      padding: 0.9rem 0.75rem;
+    }
+    .cqr-row {
+      gap: 0.65rem;
+    }
+    .cqr-row--groups {
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+    }
+    .cqr-row--main .cqr-item {
+      flex-basis: 40%;
+    }
+    .cqr-row--groups .cqr-item {
+      flex-basis: 30%;
+    }
+    .cqr-frame {
+      padding: 0.3rem;
+    }
+    .cqr-cap {
+      font-size: 0.66rem;
+      letter-spacing: 0;
+    }
+    .cqr-name {
+      font-size: 0.62rem;
+      letter-spacing: 0;
+    }
+  }
+</style>

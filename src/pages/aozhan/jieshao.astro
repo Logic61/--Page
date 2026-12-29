@@ -1,202 +1,424 @@
 ---
 import BranchLayout from '../../layouts/BranchLayout.astro';
 import BranchSteps from '../../components/BranchSteps.astro';
-import GateIntro from '../../components/GateIntro.astro';
-import Comments from '../../components/Comments.astro';
-import Treatise from '../../components/Treatise.astro';
 import Zl from '../../components/Zl.astro';
+import Comments from '../../components/Comments.astro';
+import ContactQr from '../../components/ContactQr.astro';
+import { yangshengCategories, yangshengNote, yangshengNoteEn } from '../../data/yangsheng';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const title = '鏖战之法 · 法门介绍';
-
-const description = '鏖战之法法门介绍：源自人元丹法筑基，交而不泄，养生配套，非邪法。循门而入，先识其门，再问其径。';
-
-// 正文：源文件《男子房中术》全篇，由 .qa/gzh-gen.mjs 机械生成，中文逐字未改；英文为对照翻译
-const chapters = [
-  {
-    blocks: [
-      { t: 'p', text: '应诸多需求，及古往今来之热烈，现在推出男子房中方面内容，提高男性幸福，促进夫妻和谐，再者让现在男性拜托因过度不良习惯、或相关内容而造成的一些负面表现，从而促进健康。', en: 'Answering many requests, and a keen interest old as the ages, we now present men\'s bedchamber material — to raise men\'s well-being, promote harmony between spouses, and free men from certain negative conditions brought on by excessive bad habits or such content — thereby fostering health.' },
-      { t: 'p', text: '售卖内容，分为数个方面，有还阳补虚之内容、止遗精法之内容、养阳固本之方面，以及鏖战之法【鏖战之法为主要法门，其余为养生配套】，可满足不同人群的需求，让其更加健康。', en: 'The curriculum is offered in several parts: restoring-yang and replenishing-deficiency work, methods for stopping nocturnal emission, nourishing-yang and consolidating-the-root — and the Fierce Rite itself. [The Fierce Rite is the principal method; the rest are supporting regimen.] Together they meet the needs of different people, and make them healthier.' },
-      { t: 'p', text: '鏖战之法：此法其实就是一般男性渴望可求的床事内容，练成之后可交而不泄，畅享床事之快乐，古代达官显贵，世家门阀无不对其欢喜。', en: 'The Fierce Rite: in essence, the bedchamber art ordinary men long for. Once mastered, one may unite without emission and fully enjoy the pleasures of the bedchamber — the grandees and nobles, great houses and gate-clans of old were all fond of it.' },
-      { t: 'p', text: '此法来源于人元丹法，筑基内容，练成身体健康、百病不易生，附带强壮男性功能，非邪门歪道之法。', en: 'This method comes from the human-primordial elixir path — its foundation work. Practiced to success, the body grows healthy, the hundred ailments find it hard to take root, and male function is strengthened in the bargain. It is no crooked art.' },
-      { t: 'p', text: '今面市，传法，主为解决人身体亚健康，关于男性方面提高，促进夫妻和谐等只是附带。', en: 'It now comes to market and is transmitted chiefly to address the body\'s sub-health; the improvements in male capacity and the harmony of spouses are but incidental.' },
-      { t: 'p', text: '注：是正统丹法，非邪法！！！【男子可正常生育】', en: 'Note: this is orthodox elixir practice, not a crooked art!!! [Men remain able to father children normally.]' },
-      { t: 'p', text: '不传：', en: 'Not taught to:' },
-      {
-        t: 'items',
-        items: [
-          '1：心术不正',
-          '2：淫邪、淫乱',
-          '3：轻命之人',
-          '4：特殊嗜好',
-        ],
-        itemsEn: [
-          '1: The ill-intentioned.',
-          '2: The lewd and licentious.',
-          '3: Those who trifle with life.',
-          '4: Those of peculiar appetites.',
-        ],
-      },
-      { t: 'p', text: '鏖战之法相关问题，请与对应群观看文件', en: 'For questions on the Fierce Rite, see the documents in the corresponding group.' },
-      { t: 'p', text: '其余相关养生配套：', en: 'The supporting regimen in full:' },
-      { t: 'p', text: '还阳补虚：是为桩法，但轻松简单、不累，可疏通下肢经络、调补肾阳、活血益气、安神助眠、改善上热下寒体质。【合适身体亏虚，还阳之人】', en: 'Restoring Yang and Replenishing Deficiency: a standing-post method — easy and simple, not tiring. It clears the vessels of the lower limbs, regulates and supplements kidney yang, quickens blood and boosts qi, calms the spirit and aids sleep, and improves the constitution of "heat above, cold below". [Suited to those whose bodies are depleted and who need their yang restored.]' },
-      { t: 'p', text: '止遗精法：', en: 'Methods for Stopping Nocturnal Emission:' },
-      {
-        t: 'items',
-        items: [
-          '1：此法可以使人体血、脉、气恢复正常运行，防止伤阴伤阳，调理频繁梦遗。',
-          '2：可调理肾虚，频繁梦遗',
-          '3：可消除劳损导致的阴部疼痛，膝部寒冷、脾肾虚导致的干瘦。',
-          '4：调理频繁遗精、小便白浊、肾阳不足，虚寒少精。',
-          '5：可以固精，身心安康。',
-        ],
-        itemsEn: [
-          '1: Restores the normal movement of blood, vessels and qi; prevents damage to yin and yang; regulates frequent nocturnal emission.',
-          '2: Regulates kidney deficiency and frequent nocturnal emission.',
-          '3: Disperses genital pain from strain and injury, coldness of the knees, and the gauntness of deficient spleen and kidney.',
-          '4: Regulates frequent emission, turbid urine, insufficiency of kidney yang, and the cold-deficient scarcity of essence.',
-          '5: Consolidates the essence; body and mind at peace.',
-        ],
-      },
-      { t: 'p', text: '【合适相关，以及过度亏虚，甚至因为不良习惯而造成的相关表现内容】', en: '[Suited to such cases — to excessive depletion, even the conditions brought about by bad habits.]' },
-      { t: 'p', text: '养阳固本：', en: 'Nourishing Yang and Consolidating the Root:' },
-      {
-        t: 'items',
-        items: [
-          '1、滋阴养阳。',
-          '2、健腰益肾。',
-          '3、调和寒热。',
-          '4、增长精力。',
-          '5、调理生殖泌尿系统。',
-          '6、恢复、提升男性健康状态',
-        ],
-        itemsEn: [
-          '1. Nourish yin and yang.',
-          '2. Strengthen the waist and benefit the kidneys.',
-          '3. Harmonize cold and heat.',
-          '4. Increase vigor.',
-          '5. Regulate the reproductive and urinary systems.',
-          '6. Restore and elevate men\'s health.',
-        ],
-      },
-      { t: 'p', text: '在此额外赠送养阳与壮阳具有根本区别。', en: 'One point given gratis here: nourishing yang and "fortifying" yang are fundamentally different.' },
-      { t: 'p', text: '壮阳：', en: '"Fortifying" Yang:' },
-      {
-        t: 'items',
-        items: [
-          '1、壮阳效果很快，侧重于肾功能，他更多的是增强你的欲望，而不是补益你的身体。',
-          '2、壮阳对肾功能的提升是一时的，不是长久的。',
-          '3、壮阳极易伤身，往往形成壮阳-欲望炽盛-纵欲-阳虚-壮阳的恶性循环。',
-        ],
-        itemsEn: [
-          '1. The effect is quick and focused on kidney function — mostly heightening desire rather than supplementing the body.',
-          '2. Its lift to kidney function is temporary, not lasting.',
-          '3. It easily harms the body, tending to form a vicious cycle: fortify — desire ablaze — indulgence — yang depleted — fortify again.',
-        ],
-      },
-      { t: 'p', text: '养阳：', en: 'Nourishing Yang:' },
-      {
-        t: 'items',
-        items: [
-          '1、养阳是温补，是治本而非治标，效果稍慢，十天左右可见明显效果。',
-          '2、养阳不仅限于肾功能和生殖机能，而是从整体上提升人的阳气。',
-          '3、养阳补益五脏六腑元气，对人的体质有一个整体的提升。',
-          '4、养阳对身体是有利益而没有弊端的。',
-        ],
-        itemsEn: [
-          '1. A gentle supplement that treats the root, not the symptom; slower — clear results in about ten days.',
-          '2. Not limited to kidney and reproductive function, but raising one\'s yang qi as a whole.',
-          '3. Supplements the primal qi of the five viscera and six bowels, elevating the constitution as a whole.',
-          '4. It benefits the body, with no drawback.',
-        ],
-      },
-      { t: 'p', text: '便于大家方便，特设有QQ群、微信群【添加本人后邀请入群】', en: 'For everyone\'s convenience, a QQ group and a WeChat group are provided. [Add me personally, and you will be invited in.]' },
-      { t: 'p', text: '公众号与微信二维码：', en: 'Official-account and WeChat QR codes:' },
-    ],
-  },
-];
+const title = '养生 · 法门介绍';
+const description =
+  '养生表：益肾、导引桩功、仪态、综合调理与手诀五类科目与资费备列。';
 ---
 
 <BranchLayout
   title={title}
   description={description}
-  glyph="战"
-  label="鏖战"
-  accent="#b8785e"
-  bgDim={0.3}
-  bg={`${base}/bg/aozhan-chiyan.webp`}
+  glyph="养"
+  label="养生"
+  accent="#9c6b3e"
+  bgDim={0}
+  bg={`${base}/bg/yangsheng-song.webp`}
   courseHref="/aozhan/jieshao"
   baomingHref="/aozhan/baoming"
 >
-  <GateIntro
-    glyph="战"
-    name="鏖战之法"
-    nameEn="Aozhan — the Fierce Rite"
-    subtitle="丹基 · 房中 · 养生"
-    subtitleEn="Elixir Foundation · Bedchamber · Nourishing Life"
-  >
-    <Treatise chapters={chapters} />
-
-    {/* 二维码在正文之后、页底两个跳转之前 */}
-    <section class="aozhan-contact">
-      <div class="contact-inner">
-        <div class="contact-qr">
-          <div class="qr-frame">
-            <img src={`${base}/公众号二维码.jpg`} alt="公众号二维码" data-en-alt="WeChat Official Account QR code" loading="lazy" />
-          </div>
-          <p><Zl zh="扫码关注 · 联系巫恒先生" en="Scan to follow · Contact Master Wuheng" /></p>
-        </div>
-        <div class="contact-qr">
-          <div class="qr-frame">
-            <img src={`${base}/微信好友二维码.png`} alt="个人微信二维码" data-en-alt="Personal WeChat QR code" loading="lazy" />
-          </div>
-          <p><Zl zh="扫码添加 · 微信好友" en="Scan to add me on WeChat" /></p>
-        </div>
+  <article class="ys-page">
+    <header class="ys-hero wrap">
+      <div class="ys-mark" aria-hidden="true">
+        <span class="ys-mark-frame"></span>
+        <span class="ys-mark-glyph zhuan">养</span>
       </div>
-    </section>
-  </GateIntro>
+      <div class="ys-hero-text">
+        <p class="ys-kicker kai"><span class="zl-zh">法门介绍</span><span class="zl-en">Path Introduction</span></p>
+        <h1 class="ys-title kai"><Zl zh="养生" en="Nourishing Life" /></h1>
+        <p class="ys-subtitle kai">
+          <Zl zh="益肾 · 导引桩功 · 仪态 · 综合调理 · 手诀" en="Kidney Care · Daoyin & Standing · Posture · General Conditioning · Hand Seals" />
+        </p>
+      </div>
+    </header>
 
-  {/* 中间页只给两个去处：上一页名字 · 下一页名字 */}
-  <BranchSteps />
+    <ContactQr />
 
-  <Comments />
+    <nav class="ys-jump wrap" aria-label="养生分类" data-en-aria="Nourishing-life categories">
+      {
+        yangshengCategories.map((cat, i) => (
+          <a class="ys-jump-link kai" href={`#${cat.id}`}>
+            <span class="ys-jump-num">{String(i + 1).padStart(2, '0')}</span>
+            <Zl zh={cat.name} en={cat.nameEn} />
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="ys-body wrap">
+      {
+        yangshengCategories.map((cat, i) => (
+          <section class="ys-cat" id={cat.id} aria-labelledby={`ys-h-${cat.id}`}>
+            <div class="ys-cat-head">
+              <span class="ys-cat-num zhuan" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h2 id={`ys-h-${cat.id}`} class="ys-cat-title kai"><Zl zh={cat.name} en={cat.nameEn} /></h2>
+              <span class="ys-cat-line" aria-hidden="true"></span>
+            </div>
+            <div class="ys-grid">
+              {cat.items.map((item) => (
+                <article class="ys-card">
+                  <div class="ys-card-top">
+                    <h3 class="ys-item-name kai">
+                      <span class="zl-zh">{item.name}</span><span class="zl-en">{item.nameEn}</span>
+                    </h3>
+                    <span class="ys-price">{item.price}</span>
+                  </div>
+                  {item.desc && (
+                    <p class="ys-desc">
+                      <Zl zh={item.desc} en={item.descEn} />
+                    </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+
+      <aside class="ys-note">
+        <span class="ys-note-mark" aria-hidden="true"></span>
+        <p><Zl zh={yangshengNote} en={yangshengNoteEn} /></p>
+      </aside>
+    </div>
+  </article>
+
+  <div class="ys-bottom-band">
+    <BranchSteps />
+    <Comments />
+  </div>
 </BranchLayout>
 
 <style>
-  /* 二维码紧跟正文末行：global.css 给每个 <section> 带了 clamp(3rem,6vw,5.5rem)
-     的上下内边距，正文末尾本身还有 86px 内边距 + 42px 外边距 + 96px 收尾，
-     一并去掉，避免引子与二维码之间空出一大段。 */
-  .aozhan-contact {
-    margin-top: 0;
-    padding-block: 0;
-  }
-  :global(.gi-wrap > .treatise) { padding-bottom: 0; }
-  :global(.gi-wrap > .treatise > .wrap > section:last-of-type) {
-    margin-bottom: 0;
-    padding-bottom: 1.4rem;
-  }
-  .contact-inner {
-    max-width: 48em;
+  .wrap {
+    width: min(100% - 3rem, 68rem);
     margin-inline: auto;
+  }
+
+  .ys-page {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(3rem, 7vw, 6rem);
+  }
+
+  .ys-hero {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding-bottom: clamp(2.4rem, 5vw, 4rem);
+    border-bottom: 1px solid rgba(156, 107, 62, 0.35);
+  }
+  .ys-mark {
+    position: relative;
+    flex: none;
+    width: clamp(6.5rem, 14vw, 10rem);
+    height: clamp(6.5rem, 14vw, 10rem);
+    display: grid;
+    place-items: center;
+  }
+  .ys-mark-frame {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(156, 107, 62, 0.58);
+    transform: rotate(45deg);
+    background: rgba(252, 249, 242, 0.5);
+  }
+  .ys-mark-glyph {
+    position: relative;
+    font-size: clamp(3.6rem, 8vw, 5.8rem);
+    line-height: 1;
+    color: #a03d2d;
+    text-shadow: 0 0 20px rgba(255, 250, 240, 0.6);
+  }
+  .ys-kicker {
+    margin: 0;
+    color: #5e4225;
+    text-shadow: 0 0 12px rgba(252, 249, 242, 0.95), 0 0 4px rgba(252, 249, 242, 0.95);
+    font-size: 0.8rem;
+    letter-spacing: 0.5em;
+  }
+  .ys-title {
+    margin: 0.5rem 0 0;
+    color: #2b241b;
+    text-shadow: 0 2px 20px rgba(255, 252, 245, 0.65);
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.3em;
+  }
+  .ys-subtitle {
+    margin: 1rem 0 0;
+    color: #4d4233;
+    text-shadow: 0 0 14px rgba(255, 252, 245, 0.95), 0 0 5px rgba(255, 252, 245, 0.95);
+    font-size: clamp(0.86rem, 1.6vw, 1rem);
+    letter-spacing: 0.2em;
+    line-height: 1.9;
+  }
+
+  .ys-jump {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: clamp(1.4rem, 3vw, 2.4rem);
+    gap: 0.7rem;
+    margin-top: clamp(1.8rem, 3.5vw, 2.8rem);
   }
-  .contact-qr { text-align: center; }
-  .qr-frame {
-    width: min(15rem, 60vw);
-    padding: 0.6rem;
-    border: 1px solid color-mix(in srgb, var(--branch-accent) 45%, transparent);
-    border-radius: 3px;
-    background: rgba(6, 10, 14, 0.6);
+  .ys-jump-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5em 1em;
+    border: 1px solid rgba(156, 107, 62, 0.42);
+    border-radius: 999px;
+    background: rgba(252, 249, 242, 0.88);
+    color: #3d3325;
+    font-size: 0.88rem;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    transition: border-color 0.25s var(--ease-soft), background 0.25s var(--ease-soft);
   }
-  .qr-frame img { width: 100%; height: auto; display: block; border-radius: 2px; }
-  .contact-qr p {
-    margin-top: 0.8rem;
-    color: #c2b7a4;
-    font-size: 0.86rem;
-    letter-spacing: 0.2em;
+  .ys-jump-link:hover {
+    border-color: #9c6b3e;
+    background: rgba(255, 252, 246, 0.98);
+  }
+  .ys-jump-num {
+    color: #9c5b34;
+    font-size: 0.76rem;
+    letter-spacing: 0.05em;
+  }
+
+  .ys-body {
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .ys-cat {
+    scroll-margin-top: 5.5rem;
+    margin-top: clamp(2.4rem, 5vw, 4rem);
+  }
+  .ys-cat-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+  .ys-cat-num {
+    color: #9c6b3e;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+  }
+  .ys-cat-title {
+    margin: 0;
+    color: #2b241b;
+    text-shadow: 0 0 16px rgba(255, 252, 245, 0.95), 0 0 5px rgba(255, 252, 245, 0.95);
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+  }
+  .ys-cat-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(156, 107, 62, 0.48), transparent);
+  }
+
+  .ys-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19.5rem), 1fr));
+    gap: clamp(0.9rem, 1.8vw, 1.35rem);
+  }
+  .ys-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.2rem, 2.4vw, 1.6rem);
+    border: 1px solid rgba(140, 110, 70, 0.28);
+    border-radius: 4px;
+    background: rgba(252, 249, 242, 0.9);
+    box-shadow: 0 10px 26px rgba(70, 52, 28, 0.06);
+    transition: border-color 0.3s var(--ease-soft), transform 0.3s var(--ease-soft);
+  }
+  .ys-card:hover {
+    border-color: rgba(156, 107, 62, 0.65);
+    transform: translateY(-2px);
+  }
+  .ys-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 0.9rem;
+  }
+  .ys-item-name {
+    margin: 0;
+    color: #2b241b;
+    font-size: 1.14rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+  }
+  .ys-price {
+    flex: none;
+    padding: 0.16em 0.7em;
+    border: 1px solid rgba(160, 61, 45, 0.38);
+    border-radius: 999px;
+    background: rgba(160, 61, 45, 0.08);
+    color: #9a3a2b;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .ys-desc {
+    margin: 0.8rem 0 0;
+    color: #4d4336;
+    font-size: 0.94rem;
+    line-height: 1.95;
+  }
+
+  .ys-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: clamp(2.8rem, 5vw, 4rem);
+    padding: 1.3rem 1.5rem;
+    border: 1px solid rgba(160, 61, 45, 0.32);
+    border-radius: 4px;
+    background: rgba(252, 249, 242, 0.92);
+  }
+  .ys-note-mark {
+    width: 0.55rem;
+    height: 0.55rem;
+    flex: none;
+    margin-top: 0.62rem;
+    border: 1px solid #a03d2d;
+    transform: rotate(45deg);
+  }
+  .ys-note p {
+    margin: 0;
+    color: #3a3125;
+    font-size: 0.98rem;
+    line-height: 2;
+  }
+
+
+  .ys-bottom-band {
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: 1rem;
+    background: linear-gradient(180deg, rgba(8, 12, 15, 0.94) 0%, #05080b 100%);
+    border-top: 1px solid rgba(156, 107, 62, 0.38);
+  }
+
+  :global(body.branch-page .branch-scrim) {
+    background: linear-gradient(180deg, rgba(250, 245, 235, 0.16) 0%, rgba(250, 245, 235, 0.3) 32%, rgba(248, 243, 232, 0.52) 100%) !important;
+  }
+  :global(body.branch-page .branch-nav) {
+    background: linear-gradient(180deg, rgba(250, 246, 238, 0.96) 0%, rgba(250, 246, 238, 0.86) 100%) !important;
+    border-bottom: 1px solid rgba(156, 107, 62, 0.22);
+    backdrop-filter: blur(5px) !important;
+    -webkit-backdrop-filter: blur(5px) !important;
+  }
+  :global(body.branch-page .branch-nav-back),
+  :global(body.branch-page .branch-nav-links a) {
+    color: #4a3d2c !important;
+    text-shadow: none !important;
+  }
+  :global(body.branch-page .branch-nav-back:hover),
+  :global(body.branch-page .branch-nav-links a:hover),
+  :global(body.branch-page .branch-nav-links a.is-here) {
+    color: #1f1912 !important;
+    text-shadow: none !important;
+  }
+  :global(body.branch-page .branch-nav-sep) {
+    color: rgba(156, 107, 62, 0.6) !important;
+  }
+
+  :global(body.branch-page header .lang-toggle) {
+    border-color: rgba(156, 107, 62, 0.5) !important;
+    color: #4a3d2c !important;
+    background: rgba(252, 249, 242, 0.8) !important;
+  }
+
+  .ys-page :global(.cqr) {
+    background: rgba(252, 249, 242, 0.9);
+    border-color: rgba(156, 107, 62, 0.45);
+    box-shadow: 0 12px 30px rgba(70, 52, 28, 0.07);
+  }
+  .ys-page :global(.cqr-cap) {
+    color: #3d3325;
+  }
+  .ys-page :global(.cqr-no) {
+    color: #6a5943;
+  }
+  .ys-page :global(.cqr-row--groups) {
+    border-top-color: rgba(156, 107, 62, 0.22);
+  }
+  .ys-page :global(.cqr-frame) {
+    border-color: rgba(140, 110, 70, 0.4);
+  }
+
+  @media (max-width: 768px) {
+    :global(body.branch-page .branch-scrim) {
+      background: linear-gradient(180deg, rgba(250, 245, 235, 0.44) 0%, rgba(248, 243, 232, 0.6) 100%) !important;
+    }
+    .ys-kicker {
+      width: fit-content;
+      padding: 0.2em 0.7em 0.2em 0.75em;
+      border-radius: 2px;
+      background: rgba(252, 249, 242, 0.86);
+      text-shadow: none;
+    }
+  }
+
+  :global(html.is-mobile) .ys-card {
+    transition: none;
+  }
+  :global(html.is-mobile) .ys-card:hover {
+    transform: none;
+  }
+
+  @media (max-width: 720px) {
+    .ys-hero {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.6rem;
+    }
+    .ys-mark {
+      width: 6rem;
+      height: 6rem;
+    }
+    .ys-mark-glyph {
+      font-size: 3.4rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .wrap {
+      width: min(100% - 2.2rem, 68rem);
+    }
+    .ys-title {
+      letter-spacing: 0.18em;
+    }
+    .ys-kicker {
+      letter-spacing: 0.32em;
+    }
+    .ys-subtitle {
+      letter-spacing: 0.1em;
+    }
+    .ys-jump {
+      gap: 0.5rem;
+    }
+    .ys-jump-link {
+      padding: 0.42em 0.8em;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+    .ys-note {
+      padding: 1.05rem 1.1rem;
+    }
+    .ys-note p {
+      font-size: 0.92rem;
+    }
   }
 </style>

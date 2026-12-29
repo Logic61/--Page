@@ -4,6 +4,7 @@ import BranchSteps from '../../components/BranchSteps.astro';
 import GateIntro from '../../components/GateIntro.astro';
 import Comments from '../../components/Comments.astro';
 import Treatise from '../../components/Treatise.astro';
+import ContactQr from '../../components/ContactQr.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -191,6 +192,8 @@ const chapters = [
     subtitle="神择 · 秘技 · 四途"
     subtitleEn="The Divine Choice · A Secret Art · Four Paths"
   >
+    <ContactQr />
+
     <Treatise
       chapters={chapters}
       closing="只有真心想学之人，可以联系我详询。"

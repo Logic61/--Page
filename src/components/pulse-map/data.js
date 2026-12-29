@@ -45,14 +45,14 @@ export const pulseTree = {
     },
     {
       id: 'aozhan',
-      name: '鏖战法',
+      name: '养生',
       type: 'major',
-      glyph: '战',
+      glyph: '养',
       route: '/aozhan/jieshao',
       children: [
-        { id: 'danji', name: '丹基', type: 'normal' },
-        { id: 'fangzhong', name: '房中', type: 'normal' },
-        { id: 'yangsheng', name: '养生', type: 'normal' },
+        { id: 'yishen', name: '益肾', type: 'normal' },
+        { id: 'zhuangong', name: '桩功', type: 'normal' },
+        { id: 'shoujue', name: '手诀', type: 'normal' },
       ],
     },
     {

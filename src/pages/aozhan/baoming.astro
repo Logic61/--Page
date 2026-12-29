@@ -2,6 +2,7 @@
 import BranchLayout from '../../layouts/BranchLayout.astro';
 import BranchSteps from '../../components/BranchSteps.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import ContactQr from '../../components/ContactQr.astro';
 import Registration from '../../components/Registration.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -15,11 +16,11 @@ const { title, description } = {
 <BranchLayout
   title={title}
   description={description}
-  glyph="战"
-  label="鏖战"
-  accent="#b8785e"
-  bg={`${base}/bg/aozhan-chiyan.webp`}
-  bgDim={0.3}
+  glyph="养"
+  label="养生"
+  accent="#bfa05a"
+  bg={`${base}/bg/shanhe-gold.webp`}
+  bgDim={0.22}
   courseHref="/aozhan/jieshao"
   baomingHref="/aozhan/baoming"
 >
@@ -30,6 +31,8 @@ const { title, description } = {
     sub="有意拜师学习者，请踏实工作生活，勿抱侥幸思想。愿者来，不强迫，不强求。请考虑清楚，再决定是否报名。"
     subEn="Those who wish to seek a master and learn: live and work steadily, and hold no thoughts of luck. Those who wish may come — no coercion, no persuasion. Think it through, then decide whether to enroll."
   />
+
+  <ContactQr />
   <Registration />
 
   {/* 最后一页只给两个去处：返回法门目录 · 介绍 */}

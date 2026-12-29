@@ -4,6 +4,7 @@ import BranchSteps from '../../components/BranchSteps.astro';
 import GateIntro from '../../components/GateIntro.astro';
 import Comments from '../../components/Comments.astro';
 import Treatise from '../../components/Treatise.astro';
+import ContactQr from '../../components/ContactQr.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -166,6 +167,8 @@ const chapters = [
     subtitle="香火 · 封神 · 下种"
     subtitleEn="Incense-Fire · Enthroning Gods · Sowing the Seed"
   >
+    <ContactQr />
+
     <Treatise chapters={chapters} />
   </GateIntro>
 

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Comments from '../../components/Comments.astro';
 import GoldNav from '../../components/GoldNav.astro';
 import LikeButton from '../../components/LikeButton.astro';
+import ContactQr from '../../components/ContactQr.astro';
 import Zl from '../../components/Zl.astro';
 import { essays } from '../../data/xianwen';
 import { essaysEn } from '../../data/xianwen.en';
@@ -82,6 +83,8 @@ const description = essay.summary;
             <p class="xw-summary"><Zl zh={essay.summary} en={essayEn?.summary} /></p>
           </div>
         </header>
+
+        <ContactQr />
 
         {
           bodies.map(({ cls, chapters }) => (

@@ -230,11 +230,39 @@ const PAGES = [
     url: '/zhuyanshu/jieshao',
   },
   {
-    id: 'aozhan-yuanwen',
-    title: '《男子房中术》',
-    snippet: '鏖战之法为门中主法，另有还阳补虚、止遗精法、养阳固本三项养生配套；并辨养阳与壮阳之别。',
-    category: '法门 · 鏖战之法',
-    url: '/aozhan/jieshao',
+    id: 'yangsheng-yishen',
+    title: '《养生表 · 益肾》',
+    snippet: '止遗 5k、还阳 5k、肾养阳 6800元：调理遗精、疏通下肢经络调补肾阳、滋阴养阳健腰益肾。',
+    category: '法门 · 养生',
+    url: '/aozhan/jieshao#yishen',
+  },
+  {
+    id: 'yangsheng-daoyin',
+    title: '《养生表 · 导引桩功》',
+    snippet: '秘传八段锦、秘传五禽戏、秘传五段锦、延年六式、十经引、养气桩、保元桩。',
+    category: '法门 · 养生',
+    url: '/aozhan/jieshao#daoyin',
+  },
+  {
+    id: 'yangsheng-yitai',
+    title: '《养生表 · 仪态》',
+    snippet: '滋阴驻颜 2w、美体塑形术 36800元（含头颈、胸背、腰胯、腰腹、肩臂、腿足、整体与瘦身分部价格）。',
+    category: '法门 · 养生',
+    url: '/aozhan/jieshao#yitai',
+  },
+  {
+    id: 'yangsheng-zonghe',
+    title: '《养生表 · 综合调理》',
+    snippet: '情志调理、体弱、三高、温肠、痔疮调理、风寒调理、颈部调养、腰部调养、膝腿调养、肩臂调养。',
+    category: '法门 · 养生',
+    url: '/aozhan/jieshao#zonghe',
+  },
+  {
+    id: 'yangsheng-shoujue',
+    title: '《养生表 · 手诀》',
+    snippet: '采药诀、定丹诀、养脏诀、肺气诀、坎离诀、肩颈诀、降火诀、秘子午诀、平衡诀、升降诀、任脉诀、督脉诀、龙虎诀。',
+    category: '法门 · 养生',
+    url: '/aozhan/jieshao#shoujue',
   },
   {
     id: 'xianwen-why-not-known',
@@ -448,10 +476,30 @@ const PAGES_EN = {
     snippetEn: 'Down the ages, how many have sought a face that never ages, and sought in vain? — The Zhuyan text and its five effects.',
     categoryEn: 'Paths · Zhuyanshu',
   },
-  'aozhan-yuanwen': {
-    titleEn: '《Aozhan — the Fierce Rite》',
-    snippetEn: 'The fierce rite is the main method of the gate, with three supporting nourishing-life arts — restoring yang and tonifying deficiency, stopping nocturnal loss, and nourishing yang to firm the root — and a distinction drawn between nourishing yang and strengthening yang.',
-    categoryEn: 'Paths · Aozhan',
+  'yangsheng-yishen': {
+    titleEn: 'Yangsheng Table — Kidney Care',
+    snippetEn: 'Stopping nocturnal emission, restoring yang, and kidney yang nourishment — prices and indications.',
+    categoryEn: 'Paths · Nourishing Life',
+  },
+  'yangsheng-daoyin': {
+    titleEn: 'Yangsheng Table — Daoyin & Standing',
+    snippetEn: 'Secret Baduanjin, secret Wuqinxi, secret Wuduanjin, six longevity forms, ten-meridian guidance, qi-nourishing stance and yuan-preserving stance.',
+    categoryEn: 'Paths · Nourishing Life',
+  },
+  'yangsheng-yitai': {
+    titleEn: 'Yangsheng Table — Posture & Form',
+    snippetEn: 'Yin-nourishing beauty and body shaping, with partial prices for neck, chest/back, hips, waist, arms, legs and slimming.',
+    categoryEn: 'Paths · Nourishing Life',
+  },
+  'yangsheng-zonghe': {
+    titleEn: 'Yangsheng Table — General Conditioning',
+    snippetEn: 'Emotional conditioning, physical weakness, three highs, intestinal warming, hemorrhoids, wind-cold, neck, lower back, knees and shoulders.',
+    categoryEn: 'Paths · Nourishing Life',
+  },
+  'yangsheng-shoujue': {
+    titleEn: 'Yangsheng Table — Hand Seals',
+    snippetEn: 'Thirteen hand seals including Caiyao, Dingdan, Yangzang, Feiqi, Kanli, Jianghuo, Ziwu, Pingheng, Shengjiang, Renmai, Dumai and Longhu.',
+    categoryEn: 'Paths · Nourishing Life',
   },
 };
 const essayEnById = Object.fromEntries(essaysEn.map((e) => [e.id, e]));
