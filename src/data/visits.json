@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-31T00:29:57.186Z",
+  "updated": "2027-01-01T00:45:28.160Z",
   "all": {
-    "visitors": 1573,
-    "views": 1573,
+    "visitors": 1581,
+    "views": 1581,
     "countries": [
       {
         "code": "CN",
-        "visitors": 1346,
-        "views": 1346
+        "visitors": 1354,
+        "views": 1354
       },
       {
         "code": "HK",
@@ -64,7 +64,7 @@
       {
         "country": "CN",
         "name": "Zhejiang",
-        "views": 193
+        "views": 196
       },
       {
         "country": "CN",
@@ -179,23 +179,18 @@
     ]
   },
   "d30": {
-    "visitors": 603,
-    "views": 603,
+    "visitors": 585,
+    "views": 585,
     "countries": [
       {
         "code": "CN",
-        "visitors": 503,
-        "views": 503
+        "visitors": 511,
+        "views": 511
       },
       {
         "code": "SG",
         "visitors": 50,
         "views": 50
-      },
-      {
-        "code": "CA",
-        "visitors": 29,
-        "views": 29
       },
       {
         "code": "HK",
@@ -206,6 +201,11 @@
         "code": "AU",
         "visitors": 6,
         "views": 6
+      },
+      {
+        "code": "CA",
+        "visitors": 3,
+        "views": 3
       },
       {
         "code": "JP",
@@ -227,7 +227,7 @@
       {
         "country": "CN",
         "name": "Zhejiang",
-        "views": 65
+        "views": 68
       },
       {
         "country": "CN",
